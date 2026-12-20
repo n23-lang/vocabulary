@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Triad Model — Strategy Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Theme CSS Variables: Light (default) & Dark */
+    :root[data-theme="light"] {
+      --bg-body: #FAF9F6;
+      --bg-nav: rgba(250, 249, 246, 0.92);
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F3F1EC;
+      --border-color: #E5E3DC;
+      --border-strong: #D1CEC4;
+      --text-primary: #1A1A1A;
+      --text-secondary: #5A5852;
+      --text-muted: #7B7870;
+      --accent: #B89352;
+      --accent-hover: #A07D3F;
+      --accent-soft: rgba(184, 147, 82, 0.12);
+      --btn-primary-bg: #B89352;
+      --btn-primary-text: #FFFFFF;
+      --svg-line-main: #1A1A1A;
+      --svg-line-accent: #B89352;
+      --svg-grid: #C9C6BC;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-body: #0D0D0D;
+      --bg-nav: rgba(13, 13, 13, 0.92);
+      --bg-card: #161616;
+      --bg-card-subtle: #1D1D1D;
+      --border-color: #2A2A2A;
+      --border-strong: #3D3D3D;
+      --text-primary: #E8E6E1;
+      --text-secondary: #A6A39B;
+      --text-muted: #7A7770;
+      --accent: #D4B475;
+      --accent-hover: #E2C58C;
+      --accent-soft: rgba(212, 180, 117, 0.12);
+      --btn-primary-bg: #D4B475;
+      --btn-primary-text: #111111;
+      --svg-line-main: #E8E6E1;
+      --svg-line-accent: #D4B475;
+      --svg-grid: #4A4A4A;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mono-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      letter-spacing: 0.1em;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-subtle {
+      background-color: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .border-theme {
+      border-color: var(--border-color);
+    }
+
+    .text-secondary-theme {
+      color: var(--text-secondary);
+    }
+
+    .text-muted-theme {
+      color: var(--text-muted);
+    }
+
+    .text-accent-theme {
+      color: var(--accent);
+    }
+
+    .btn-outline-theme {
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      background-color: transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline-theme:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .btn-outline-theme.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sticky-nav {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .input-theme {
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease;
+    }
+
+    .input-theme:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .accordion-content {
+      display: none;
+    }
+
+    .accordion-content.open {
+      display: block;
+    }
+
+    .step-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 0.25rem;
+      background-color: transparent;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .step-checkbox:hover {
+      border-color: var(--accent);
+    }
+
+    .step-checkbox:checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .step-checkbox:checked::after {
+      content: "";
+      width: 0.35rem;
+      height: 0.65rem;
+      border: solid var(--btn-primary-text);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    .step-card.checked {
+      border-color: var(--accent);
+    }
+
+    section {
+      scroll-margin-top: 5.5rem;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 sticky-nav">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <svg class="w-5 h-5 text-accent-theme" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="4" width="12" height="3.2" rx="1" />
+          <rect x="7" y="10.4" width="15" height="3.2" rx="1" />
+          <rect x="2" y="16.8" width="10" height="3.2" rx="1" />
+        </svg>
+        <span class="font-semibold text-sm sm:text-base tracking-tight">Sierra Trades</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-secondary-theme" aria-label="Primary navigation">
+        <a href="#principles" class="hover:text-[var(--text-primary)] transition-colors">Principles</a>
+        <a href="#the-model" class="hover:text-[var(--text-primary)] transition-colors">The model</a>
+        <a href="#correlations" class="hover:text-[var(--text-primary)] transition-colors">Correlations</a>
+        <a href="#rules" class="hover:text-[var(--text-primary)] transition-colors">Rules</a>
+        <a href="#tools" class="hover:text-[var(--text-primary)] transition-colors">Tools</a>
+      </nav>
+
+      <button
+        id="themeToggle"
+        type="button"
+        class="btn-outline-theme px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2 cursor-pointer shrink-0"
+        aria-label="Toggle light and dark theme"
+      >
+        <span id="themeIcon">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+
+    <!-- Mobile Section Links -->
+    <div class="md:hidden border-t border-theme overflow-x-auto">
+      <div class="flex items-center gap-5 px-4 py-2 text-xs text-secondary-theme whitespace-nowrap">
+        <a href="#principles" class="hover:text-[var(--text-primary)]">Principles</a>
+        <a href="#the-model" class="hover:text-[var(--text-primary)]">The model</a>
+        <a href="#correlations" class="hover:text-[var(--text-primary)]">Correlations</a>
+        <a href="#rules" class="hover:text-[var(--text-primary)]">Rules</a>
+        <a href="#tools" class="hover:text-[var(--text-primary)]">Tools</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+    <!-- Hero -->
+    <section class="pt-12 pb-16 border-b border-theme">
+      <p class="font-mono-label text-xs uppercase text-accent-theme mb-3">Strategy Reference</p>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">The Triad Model</h1>
+      <p class="text-base sm:text-lg text-secondary-theme max-w-2xl leading-relaxed mb-5">
+        My full trading process in one place. Multi-timeframe, multi-asset, built on clear rules. Keep it open next to your charts before every session.
+      </p>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg card-subtle text-xs text-secondary-theme">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
+        <span>Strategy based on Sierra Trades</span>
+      </div>
+    </section>
+
+    <!-- 01 PRINCIPLES -->
+    <section id="principles" class="py-16 border-b border-theme">
+      <p class="font-mono-label text-xs uppercase text-accent-theme mb-2">01 Principles</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8">How I think about the market</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-3">01</p>
+          <h3 class="font-semibold text-base mb-2">I trade the whole picture.</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            One chart doesn't tell the full story. I read several timeframes and compare correlated markets.
+          </p>
+        </div>
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-3">02</p>
+          <h3 class="font-semibold text-base mb-2">Price moves from one key level to the next.</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            My job is to find those levels, then wait for price to get there.
+          </p>
+        </div>
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-3">03</p>
+          <h3 class="font-semibold text-base mb-2">A sniper, not a machine gun.</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            Four to five trades a week. Few trades, very precise.
+          </p>
+        </div>
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-3">04</p>
+          <h3 class="font-semibold text-base mb-2">If the narrative is clear, the entry takes care of itself.</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            Most of my work is bias and confirmation. The entry is the simplest part.
+          </p>
+        </div>
+      </div>
+
+      <!-- At a Glance -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">At a glance</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+        <div class="card rounded-xl p-6">
+          <div class="text-3xl font-bold tracking-tight mb-1">60–70%</div>
+          <div class="font-mono-label text-[11px] uppercase text-muted-theme">Win rate</div>
+        </div>
+        <div class="card rounded-xl p-6">
+          <div class="text-3xl font-bold tracking-tight mb-1">1 : 2</div>
+          <div class="font-mono-label text-[11px] uppercase text-muted-theme">Average R</div>
+        </div>
+        <div class="card rounded-xl p-6">
+          <div class="text-3xl font-bold tracking-tight mb-1">4–5</div>
+          <div class="font-mono-label text-[11px] uppercase text-muted-theme">Trades per week</div>
+        </div>
+      </div>
+      <p class="text-xs text-muted-theme mb-12">
+        These are my own averages, not a promise. Your results depend on your effort and on following the rules.
+      </p>
+
+      <!-- What I Trade Table -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">What I trade</p>
+      <div class="border-t border-theme divide-y divide-[var(--border-color)] text-sm">
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Indices</span>
+          <span>NQ, ES, YM, RTY</span>
+        </div>
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Metals</span>
+          <span>Gold, Silver</span>
+        </div>
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Energy</span>
+          <span>CL, RB, HO</span>
+        </div>
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Forex</span>
+          <span>The model also works on forex pairs</span>
+        </div>
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Session</span>
+          <span>New York</span>
+        </div>
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Style</span>
+          <span>Day trading, from the daily down to the 1 minute</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 THE MODEL -->
+    <section id="the-model" class="py-16 border-b border-theme">
+      <p class="font-mono-label text-xs uppercase text-accent-theme mb-2">02 The model</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Three steps, in order, every trade</h2>
+      <p class="text-sm text-secondary-theme mb-8">Tick each step as it lines up. Open Details to see how I read it.</p>
+
+      <div class="space-y-4 mb-6">
+        <!-- Step 01 -->
+        <div class="card step-card rounded-xl p-5 sm:p-6" data-step="1">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <input type="checkbox" class="step-checkbox mt-1" id="check-step-1" aria-label="Confirm Step 01" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2 font-mono-label text-[11px] uppercase mb-1">
+                  <span class="text-accent-theme">Step 01</span>
+                  <span class="text-muted-theme">Daily or 4H</span>
+                </div>
+                <h3 class="font-semibold text-base mb-1">Higher timeframe bias</h3>
+                <p class="text-sm text-secondary-theme">
+                  Find the key levels and the targets. Price moves from one key level to the other.
+                </p>
+              </div>
+            </div>
+            <button type="button" class="accordion-toggle btn-outline-theme px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 cursor-pointer" data-target="step1-details">
+              Details <span class="toggle-sign">+</span>
+            </button>
+          </div>
+          <div id="step1-details" class="accordion-content mt-5 pt-4 border-t border-theme pl-9">
+            <p class="font-mono-label text-[11px] uppercase text-accent-theme mb-2">How I read it</p>
+            <p class="text-sm text-secondary-theme leading-relaxed">
+              Wait for one of the universal models: price reaches the key level, or price makes a divergence at that key level. Use cracks in correlations, like SMT divergences, to add precision. Only then move to the middle timeframe.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="card step-card rounded-xl p-5 sm:p-6" data-step="2">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <input type="checkbox" class="step-checkbox mt-1" id="check-step-2" aria-label="Confirm Step 02" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2 font-mono-label text-[11px] uppercase mb-1">
+                  <span class="text-accent-theme">Step 02</span>
+                </div>
+                <h3 class="font-semibold text-base mb-1">Middle timeframe confirmation</h3>
+                <p class="text-sm text-secondary-theme">
+                  Price expands in the direction of the bias and gives a new point of interest where I can engage.
+                </p>
+              </div>
+            </div>
+            <button type="button" class="accordion-toggle btn-outline-theme px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 cursor-pointer" data-target="step2-details">
+              Details <span class="toggle-sign">+</span>
+            </button>
+          </div>
+          <div id="step2-details" class="accordion-content mt-5 pt-4 border-t border-theme pl-9">
+            <p class="font-mono-label text-[11px] uppercase text-accent-theme mb-2">How I read it</p>
+            <p class="text-sm text-secondary-theme leading-relaxed">
+              My point of interest here is a fair value gap, an external range liquidity, or an SMT divergence paired with a swing formation. SMT adds precision and gets you in earlier in the move. If price is not expanding in the direction of the bias, the bias is not confirmed yet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="card step-card rounded-xl p-5 sm:p-6" data-step="3">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <input type="checkbox" class="step-checkbox mt-1" id="check-step-3" aria-label="Confirm Step 03" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2 font-mono-label text-[11px] uppercase mb-1">
+                  <span class="text-accent-theme">Step 03</span>
+                  <span class="text-muted-theme">Down to the 1M</span>
+                </div>
+                <h3 class="font-semibold text-base mb-1">Lower timeframe entry</h3>
+                <p class="text-sm text-secondary-theme">
+                  The last step and the simplest. Very mechanical.
+                </p>
+              </div>
+            </div>
+            <button type="button" class="accordion-toggle btn-outline-theme px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 cursor-pointer" data-target="step3-details">
+              Details <span class="toggle-sign">+</span>
+            </button>
+          </div>
+          <div id="step3-details" class="accordion-content mt-5 pt-4 border-t border-theme pl-9">
+            <p class="font-mono-label text-[11px] uppercase text-accent-theme mb-2">How I read it</p>
+            <p class="text-sm text-secondary-theme leading-relaxed">
+              If the narrative above is clear, the entry takes care of itself. Stop goes behind the protected swing, and risk is a fixed dollar amount.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Counter & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-theme mb-4 text-xs">
+        <span id="checklistCount" class="font-mono-label text-secondary-theme">0 of 3 confirmed</span>
+        <button id="resetChecklist" type="button" class="underline text-muted-theme hover:text-[var(--text-primary)] cursor-pointer">
+          Start over
+        </button>
+      </div>
+      <div class="card rounded-xl px-5 py-3.5 mb-12 text-xs text-secondary-theme">
+        Work through the steps in order. Start with the higher timeframe.
+      </div>
+
+      <!-- Universal Models for the Bias -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">The universal models for the bias</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-2">A</p>
+          <h3 class="font-semibold text-base mb-2">Price reaches the key level</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            Mark the higher timeframe key levels. Wait for price to trade into one, then move down to the middle timeframe for confirmation.
+          </p>
+        </div>
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-2">B</p>
+          <h3 class="font-semibold text-base mb-2">Divergence at the key level</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            Price reaches the key level and the correlated markets disagree. That SMT divergence adds precision to the level.
+          </p>
+        </div>
+      </div>
+      <p class="text-xs text-muted-theme mb-12">
+        Either way, the logic is the same: price moves from one key level to the next. The next key level is where I look for my target.
+      </p>
+
+      <!-- What Following the Three Steps Protects You From -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">What following the three steps protects you from</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-2">01</p>
+          <h3 class="font-semibold text-base mb-1.5">Strategy hopping</h3>
+          <p class="text-sm text-secondary-theme">One model, the same steps every day. Nothing new to add.</p>
+        </div>
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-2">02</p>
+          <h3 class="font-semibold text-base mb-1.5">Forcing trades</h3>
+          <p class="text-sm text-secondary-theme">No bias and no confirmation means no entry. You wait.</p>
+        </div>
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-2">03</p>
+          <h3 class="font-semibold text-base mb-1.5">Overtrading</h3>
+          <p class="text-sm text-secondary-theme">Three steps lining up is rare. That keeps you at a few trades a week.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 CORRELATIONS -->
+    <section id="correlations" class="py-16 border-b border-theme">
+      <p class="font-mono-label text-xs uppercase text-accent-theme mb-2">03 Correlations</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">SMT divergence</h2>
+      <p class="text-sm sm:text-base text-secondary-theme max-w-2xl leading-relaxed mb-8">
+        SMT stands for smart money technique, and the idea is simpler than the name. You watch two markets that normally move together, like NQ and ES, and you wait for one of them to disagree with the other. One pushes into a new high or low. The other one stalls, turns early, and leaves its high or low untouched. That gap between them is the whole signal.
+      </p>
+
+      <!-- Interactive SMT Example Card -->
+      <div class="card rounded-xl p-5 sm:p-6 mb-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <span class="font-mono-label text-xs uppercase text-muted-theme">Example</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="smtTabBullish" class="btn-outline-theme active px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Bullish</button>
+            <button type="button" id="smtTabBearish" class="btn-outline-theme px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Bearish</button>
+            <button type="button" id="smtToggleExample" class="btn-outline-theme px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+              Hide example <span id="smtExampleSign">−</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="smtExampleBody">
+          <div id="smtBullishView">
+            <svg viewBox="0 0 680 230" class="w-full h-auto mb-3" role="img" aria-label="Bullish SMT divergence diagram comparing NQ and ES">
+              <line x1="20" y1="168" x2="660" y2="168" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="5 5" />
+              <text x="580" y="185" fill="var(--text-muted)" font-size="11" font-family="Inter, sans-serif">Previous low</text>
+              <text x="40" y="34" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="Inter, sans-serif">NQ</text>
+              <polyline points="40,58 100,115 140,168 188,105 242,192 308,90" fill="none" stroke="var(--svg-line-main)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+              <text x="242" y="212" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="Inter, sans-serif">Takes the low</text>
+              <text x="360" y="34" fill="var(--accent)" font-size="12" font-weight="600" font-family="Inter, sans-serif">ES</text>
+              <polyline points="360,58 420,115 460,168 508,105 562,145 628,85" fill="none" stroke="var(--svg-line-accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+              <text x="572" y="142" fill="var(--text-secondary)" font-size="11" font-family="Inter, sans-serif">Doesn't take it</text>
+            </svg>
+            <p class="text-sm text-secondary-theme">
+              NQ takes the low, ES doesn't. The markets disagree, so the move down is more likely a stop run than real selling.
+            </p>
+          </div>
+
+          <div id="smtBearishView" class="hidden">
+            <svg viewBox="0 0 680 230" class="w-full h-auto mb-3" role="img" aria-label="Bearish SMT divergence diagram comparing YM and NQ">
+              <line x1="20" y1="72" x2="660" y2="72" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="5 5" />
+              <text x="578" y="60" fill="var(--text-muted)" font-size="11" font-family="Inter, sans-serif">Previous high</text>
+              <polyline points="40,175 100,120 140,72 188,138 242,46 308,162" fill="none" stroke="var(--svg-line-main)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+              <text x="242" y="34" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-family="Inter, sans-serif">Takes the high</text>
+              <text x="40" y="205" fill="var(--text-primary)" font-size="12" font-weight="600" font-family="Inter, sans-serif">YM</text>
+              <polyline points="360,175 420,120 460,72 508,138 562,98 628,162" fill="none" stroke="var(--svg-line-accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+              <text x="572" y="96" fill="var(--text-secondary)" font-size="11" font-family="Inter, sans-serif">Doesn't take it</text>
+              <text x="360" y="205" fill="var(--accent)" font-size="12" font-weight="600" font-family="Inter, sans-serif">NQ</text>
+            </svg>
+            <p class="text-sm text-secondary-theme">
+              YM takes the high, NQ doesn't. The markets disagree, so the move up is more likely a stop run than real buying.
+            </p>
+          </div>
+        </div>
+        <p id="smtHiddenHint" class="hidden text-xs text-muted-theme">
+          The example is hidden. Open it to see a bullish or bearish SMT divergence.
+        </p>
+      </div>
+
+      <!-- Why It Works -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-3">Why it works</p>
+      <p class="text-sm text-secondary-theme max-w-2xl leading-relaxed mb-10">
+        NQ, ES and YM are driven by a lot of the same money and the same flows. If a move is real, with genuine buying or selling behind it, both markets should confirm it together. When only one of them makes the move, it was more likely running the stops and filling the orders sitting above the high or below the low. The SMT is how you question whether the move in front of you is really genuine.
+      </p>
+
+      <!-- The Two Ways I Use It -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">The two ways I use it</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-2">01</p>
+          <h3 class="font-semibold text-base mb-2">Confluence for my bias</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            On the higher timeframe, an SMT is one more layer on top of my bias. For example, a fair value gap and an SMT lining up together, or an external range liquidity and an SMT. It never replaces the rest of the analysis.
+          </p>
+        </div>
+        <div class="card rounded-xl p-6">
+          <p class="font-mono-label text-xs text-accent-theme mb-2">02</p>
+          <h3 class="font-semibold text-base mb-2">Point of interest on the middle timeframe</h3>
+          <p class="text-sm text-secondary-theme leading-relaxed">
+            Normally my point of interest is a fair value gap or an external range liquidity. Here, the SMT becomes the point of interest instead. But only when it's paired with a swing formation.
+          </p>
+        </div>
+      </div>
+
+      <!-- The Rule: SMT Plus a Swing Formation -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">The rule: SMT plus a swing formation</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div class="card rounded-xl p-6 flex flex-col justify-between">
+          <svg viewBox="0 0 320 185" class="w-full h-auto mb-3" role="img" aria-label="Bullish 3-candle swing formation C1, C2, C3">
+            <line x1="25" y1="126" x2="295" y2="126" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="4 4" />
+            <text x="292" y="121" text-anchor="end" fill="var(--text-muted)" font-size="10" font-family="Inter, sans-serif">C1 low</text>
+            <line x1="80" y1="45" x2="80" y2="126" stroke="var(--svg-line-main)" stroke-width="1.6" />
+            <rect x="66" y="58" width="28" height="54" fill="var(--bg-card)" stroke="var(--svg-line-main)" stroke-width="1.6" />
+            <text x="80" y="162" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="JetBrains Mono, monospace">C1</text>
+            <line x1="160" y1="88" x2="160" y2="144" stroke="var(--svg-line-main)" stroke-width="1.6" />
+            <rect x="146" y="96" width="28" height="32" fill="var(--bg-card)" stroke="var(--svg-line-main)" stroke-width="1.6" />
+            <text x="160" y="162" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="JetBrains Mono, monospace">C2</text>
+            <line x1="240" y1="26" x2="240" y2="122" stroke="var(--accent)" stroke-width="1.8" />
+            <rect x="226" y="36" width="28" height="72" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6" />
+            <text x="240" y="162" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="JetBrains Mono, monospace">C3</text>
+          </svg>
+          <p class="text-xs text-secondary-theme leading-relaxed">
+            A bullish swing formation. For bearish, flip it: C2 sweeps the high of C1 and C3 expands down.
+          </p>
+        </div>
+
+        <div class="card rounded-xl p-6 flex flex-col justify-between">
+          <p class="text-sm text-secondary-theme leading-relaxed mb-4">
+            A swing formation is a three or four candle pattern that signals a potential reversal. Price usually reverses from a swing point, not from the middle of nowhere.
+          </p>
+          <div class="border-t border-theme divide-y divide-[var(--border-color)] text-sm">
+            <div class="py-2.5 flex gap-4">
+              <span class="font-mono-label text-xs text-accent-theme w-6 shrink-0">C1</span>
+              <span>The first candle.</span>
+            </div>
+            <div class="py-2.5 flex gap-4">
+              <span class="font-mono-label text-xs text-accent-theme w-6 shrink-0">C2</span>
+              <span>Sweeps the low (or high) of C1.</span>
+            </div>
+            <div class="py-2.5 flex gap-4">
+              <span class="font-mono-label text-xs text-accent-theme w-6 shrink-0">C3</span>
+              <span>Expands away. This is the move I trade.</span>
+            </div>
+            <div class="py-2.5 flex gap-4">
+              <span class="font-mono-label text-xs text-accent-theme w-6 shrink-0">C4</span>
+              <span>Potential continuation of the expansion.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-muted-theme mb-12">
+        Once I have the SMT and the swing formation, I go to the aligned timeframe and look for my entry. The entry rules don't change. Only how I get to the point of interest is different.
+      </p>
+
+      <!-- Strong SMT vs Weak SMT -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">Strong SMT vs Weak SMT</p>
+      <div class="card rounded-xl p-5 sm:p-6 mb-4">
+        <div class="flex items-center gap-2 mb-5">
+          <button type="button" id="smtStrengthStrong" class="btn-outline-theme active px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Strong</button>
+          <button type="button" id="smtStrengthWeak" class="btn-outline-theme px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">Weak</button>
+        </div>
+
+        <div id="strongSmtView">
+          <svg viewBox="0 0 680 180" class="w-full h-auto mb-3" role="img" aria-label="Strong SMT divergence with real space">
+            <line x1="20" y1="62" x2="660" y2="62" stroke="var(--svg-grid)" stroke-width="1.3" stroke-dasharray="4 4" />
+            <polyline points="40,148 135,62 195,120 250,42 315,148" fill="none" stroke="var(--svg-line-main)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <text x="40" y="168" fill="var(--text-muted)" font-size="11" font-family="Inter, sans-serif">Takes the high</text>
+            <polyline points="370,148 465,62 525,120 580,104 645,148" fill="none" stroke="var(--svg-line-accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <line x1="580" y1="62" x2="580" y2="104" stroke="var(--svg-grid)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <text x="588" y="86" fill="var(--text-muted)" font-size="10.5" font-family="Inter, sans-serif">Real space</text>
+            <text x="370" y="168" fill="var(--text-muted)" font-size="11" font-family="Inter, sans-serif">Stops well below it</text>
+          </svg>
+          <p class="text-sm text-secondary-theme">
+            The market that didn't take the high is clearly spaced out from it. That's a real disagreement.
+          </p>
+        </div>
+
+        <div id="weakSmtView" class="hidden">
+          <svg viewBox="0 0 680 180" class="w-full h-auto mb-3" role="img" aria-label="Weak SMT divergence only a few ticks away">
+            <line x1="20" y1="62" x2="660" y2="62" stroke="var(--svg-grid)" stroke-width="1.3" stroke-dasharray="4 4" />
+            <polyline points="40,148 135,62 195,120 250,42 315,148" fill="none" stroke="var(--svg-line-main)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <text x="40" y="168" fill="var(--text-muted)" font-size="11" font-family="Inter, sans-serif">Takes the high</text>
+            <polyline points="370,148 465,62 525,120 580,66 645,148" fill="none" stroke="var(--svg-line-accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <text x="590" y="88" fill="var(--text-muted)" font-size="10.5" font-family="Inter, sans-serif">A few ticks away</text>
+            <text x="370" y="168" fill="var(--svg-line-accent)" font-size="11" font-family="Inter, sans-serif">Stops just under it</text>
+          </svg>
+          <p class="text-sm text-secondary-theme">
+            The market that didn't take the high is only a few ticks away. The two markets basically agree, and price will most likely break this SMT by taking that high too.
+          </p>
+        </div>
+      </div>
+      <p class="text-xs text-muted-theme mb-10">
+        The closer the missed high or low sits to the one that got taken, the weaker the divergence. Give it space before you trust it.
+      </p>
+
+      <!-- Compare Markets Inside the Same Group -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">Compare markets inside the same group</p>
+      <div class="border-t border-theme divide-y divide-[var(--border-color)] text-sm mb-3">
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Indices</span>
+          <span>NQ, ES, YM, RTY. My most common pairs are NQ with ES and NQ with YM.</span>
+        </div>
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Metals</span>
+          <span>Gold, Silver</span>
+        </div>
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4">
+          <span class="text-secondary-theme font-medium">Energy</span>
+          <span>CL, RB, HO</span>
+        </div>
+      </div>
+      <p class="text-xs text-muted-theme mb-12">
+        If you trade forex, use the same idea with pairs that usually move together.
+      </p>
+
+      <!-- SMT Checklist -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <p class="font-mono-label text-xs uppercase text-muted-theme">SMT checklist</p>
+        <div class="flex items-center gap-3 text-xs">
+          <span id="smtChecklistCount" class="font-mono-label text-accent-theme font-medium">0 / 5 confirmed</span>
+          <button id="resetSmtChecklist" type="button" class="underline text-muted-theme hover:text-[var(--text-primary)] cursor-pointer">Reset</button>
+        </div>
+      </div>
+      <div class="card rounded-xl overflow-hidden">
+        <div class="divide-y divide-[var(--border-color)] text-sm">
+          <label class="py-3.5 px-4 sm:px-5 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-2 sm:gap-4 items-start cursor-pointer hover:bg-[var(--bg-card-subtle)] transition-colors">
+            <span class="flex items-center gap-3 text-secondary-theme font-medium">
+              <input type="checkbox" class="step-checkbox smt-check" />
+              <span>1. Correlated pair</span>
+            </span>
+            <span>Two markets that normally move together.</span>
+          </label>
+          <label class="py-3.5 px-4 sm:px-5 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-2 sm:gap-4 items-start cursor-pointer hover:bg-[var(--bg-card-subtle)] transition-colors">
+            <span class="flex items-center gap-3 text-secondary-theme font-medium">
+              <input type="checkbox" class="step-checkbox smt-check" />
+              <span>2. Disagreement</span>
+            </span>
+            <span>One takes the high or low, the other doesn't.</span>
+          </label>
+          <label class="py-3.5 px-4 sm:px-5 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-2 sm:gap-4 items-start cursor-pointer hover:bg-[var(--bg-card-subtle)] transition-colors">
+            <span class="flex items-center gap-3 text-secondary-theme font-medium">
+              <input type="checkbox" class="step-checkbox smt-check" />
+              <span>3. Space</span>
+            </span>
+            <span>The market that missed it is clearly away from its high or low, not a few ticks.</span>
+          </label>
+          <label class="py-3.5 px-4 sm:px-5 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-2 sm:gap-4 items-start cursor-pointer hover:bg-[var(--bg-card-subtle)] transition-colors">
+            <span class="flex items-center gap-3 text-secondary-theme font-medium">
+              <input type="checkbox" class="step-checkbox smt-check" />
+              <span>4. Swing formation</span>
+            </span>
+            <span>C2 sweeps C1, and C3 expands away. No swing formation, no trade.</span>
+          </label>
+          <label class="py-3.5 px-4 sm:px-5 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-2 sm:gap-4 items-start cursor-pointer hover:bg-[var(--bg-card-subtle)] transition-colors">
+            <span class="flex items-center gap-3 text-secondary-theme font-medium">
+              <input type="checkbox" class="step-checkbox smt-check" />
+              <span>5. Entry</span>
+            </span>
+            <span>Go to the aligned timeframe and use my normal entry rules.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 RULES -->
+    <section id="rules" class="py-16 border-b border-theme">
+      <p class="font-mono-label text-xs uppercase text-accent-theme mb-2">04 Rules</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8">Risk and execution</h2>
+
+      <div class="card rounded-xl overflow-hidden mb-12">
+        <div class="divide-y divide-[var(--border-color)] text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+            <div class="px-5 py-4 font-mono-label text-[11px] uppercase text-muted-theme bg-[var(--bg-card-subtle)] sm:border-r border-theme">Risk per trade</div>
+            <div class="px-5 py-4">A fixed dollar amount, based on account size.</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+            <div class="px-5 py-4 font-mono-label text-[11px] uppercase text-muted-theme bg-[var(--bg-card-subtle)] sm:border-r border-theme">Stop loss</div>
+            <div class="px-5 py-4">Mechanical. Placed behind the protected swing.</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+            <div class="px-5 py-4 font-mono-label text-[11px] uppercase text-muted-theme bg-[var(--bg-card-subtle)] sm:border-r border-theme">Take profit</div>
+            <div class="px-5 py-4">At key levels on the chart. Partials along the way, depending on the RR.</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+            <div class="px-5 py-4 font-mono-label text-[11px] uppercase text-muted-theme bg-[var(--bg-card-subtle)] sm:border-r border-theme">Trades per week</div>
+            <div class="px-5 py-4">Four to five on average.</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+            <div class="px-5 py-4 font-mono-label text-[11px] uppercase text-muted-theme bg-[var(--bg-card-subtle)] sm:border-r border-theme">Accounts</div>
+            <div class="px-5 py-4">Prop firm accounts.</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+            <div class="px-5 py-4 font-mono-label text-[11px] uppercase text-muted-theme bg-[var(--bg-card-subtle)] sm:border-r border-theme">Journal</div>
+            <div class="px-5 py-4">Every trade. This is how I found my rules.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What I Don't Do -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">What I don't do</p>
+      <div class="space-y-3">
+        <div class="card rounded-xl p-5">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-semibold text-sm sm:text-base">I don't use indicators</h3>
+            <button type="button" class="accordion-toggle btn-outline-theme px-3 py-1 rounded-lg text-xs font-medium cursor-pointer shrink-0" data-target="dont-1">
+              Why <span class="toggle-sign">+</span>
+            </button>
+          </div>
+          <div id="dont-1" class="accordion-content mt-3 pt-3 border-t border-theme text-sm text-secondary-theme leading-relaxed">
+            In my first years I used VWAP, moving averages and RSI. They worked for a while, then they didn't. Now my charts are clean and I react to price.
+          </div>
+        </div>
+
+        <div class="card rounded-xl p-5">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-semibold text-sm sm:text-base">I don't look at one chart alone</h3>
+            <button type="button" class="accordion-toggle btn-outline-theme px-3 py-1 rounded-lg text-xs font-medium cursor-pointer shrink-0" data-target="dont-2">
+              Why <span class="toggle-sign">+</span>
+            </button>
+          </div>
+          <div id="dont-2" class="accordion-content mt-3 pt-3 border-t border-theme text-sm text-secondary-theme leading-relaxed">
+            One asset by itself doesn't show the full narrative. Correlations show me which market is stronger.
+          </div>
+        </div>
+
+        <div class="card rounded-xl p-5">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-semibold text-sm sm:text-base">I don't take 10 to 20 trades a day</h3>
+            <button type="button" class="accordion-toggle btn-outline-theme px-3 py-1 rounded-lg text-xs font-medium cursor-pointer shrink-0" data-target="dont-3">
+              Why <span class="toggle-sign">+</span>
+            </button>
+          </div>
+          <div id="dont-3" class="accordion-content mt-3 pt-3 border-t border-theme text-sm text-secondary-theme leading-relaxed">
+            Few trades, very precise. Overtrading is where accounts get lost.
+          </div>
+        </div>
+
+        <div class="card rounded-xl p-5">
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="font-semibold text-sm sm:text-base">I don't skip the higher timeframe</h3>
+            <button type="button" class="accordion-toggle btn-outline-theme px-3 py-1 rounded-lg text-xs font-medium cursor-pointer shrink-0" data-target="dont-4">
+              Why <span class="toggle-sign">+</span>
+            </button>
+          </div>
+          <div id="dont-4" class="accordion-content mt-3 pt-3 border-t border-theme text-sm text-secondary-theme leading-relaxed">
+            No bias, no trade. The entry only works when the story above it is clear.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 TOOLS -->
+    <section id="tools" class="py-16">
+      <p class="font-mono-label text-xs uppercase text-accent-theme mb-2">05 Tools</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Size the trade, then log it</h2>
+      <p class="text-sm text-secondary-theme max-w-xl mb-8">
+        I risk a fixed dollar amount on every trade. Put in your risk and your stop, and this tells you how many contracts that is.
+      </p>
+
+      <!-- Position Size Calculator -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+        <div class="card rounded-xl p-6 space-y-4">
+          <div>
+            <label for="calcInstrument" class="block text-xs font-medium text-secondary-theme mb-1.5">Instrument</label>
+            <select id="calcInstrument" class="input-theme w-full rounded-lg px-3.5 py-2.5 text-sm">
+              <option value="20">NQ ($20 per point)</option>
+              <option value="50">ES ($50 per point)</option>
+              <option value="5">YM ($5 per point)</option>
+              <option value="20">RTY ($20 per point)</option>
+              <option value="100">GC / Gold ($100 per point)</option>
+              <option value="5000">SI / Silver ($5000 per point)</option>
+              <option value="1000">CL / Crude Oil ($1000 per point)</option>
+              <option value="42000">RB / RBOB Gasoline ($42000 per point)</option>
+              <option value="42000">HO / Heating Oil ($42000 per point)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calcRisk" class="block text-xs font-medium text-secondary-theme mb-1.5">Risk per trade ($)</label>
+            <input id="calcRisk" type="number" min="0" step="10" placeholder="e.g. 500" class="input-theme w-full rounded-lg px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div>
+            <label for="calcStop" class="block text-xs font-medium text-secondary-theme mb-1.5">Stop distance (points, from entry to the protected swing)</label>
+            <input id="calcStop" type="number" min="0" step="0.25" placeholder="e.g. 20" class="input-theme w-full rounded-lg px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div>
+            <label for="calcTargetR" class="block text-xs font-medium text-secondary-theme mb-1.5">Target (R multiple)</label>
+            <input id="calcTargetR" type="number" min="0.5" step="0.5" value="2" class="input-theme w-full rounded-lg px-3.5 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div class="card rounded-xl p-6 flex flex-col justify-between">
+          <div class="divide-y divide-[var(--border-color)] text-sm">
+            <div class="py-3.5 flex items-center justify-between">
+              <span class="text-secondary-theme">Contracts</span>
+              <span id="outContracts" class="font-mono-label text-xl font-bold text-accent-theme">—</span>
+            </div>
+            <div class="py-3.5 flex items-center justify-between">
+              <span class="text-secondary-theme">Actual risk</span>
+              <span id="outActualRisk" class="font-mono-label font-semibold">—</span>
+            </div>
+            <div class="py-3.5 flex items-center justify-between">
+              <span class="text-secondary-theme">Target distance</span>
+              <span id="outTargetDist" class="font-mono-label font-semibold">—</span>
+            </div>
+            <div class="py-3.5 flex items-center justify-between">
+              <span class="text-secondary-theme">Profit at target</span>
+              <span id="outProfit" class="font-mono-label font-semibold">—</span>
+            </div>
+          </div>
+          <p id="calcHint" class="text-xs text-muted-theme mt-4 pt-3 border-t border-theme">
+            Enter your risk and your stop to see your size.
+          </p>
+        </div>
+      </div>
+
+      <!-- Journal Checklist 01-10 -->
+      <p class="font-mono-label text-xs uppercase text-muted-theme mb-4">What I log in my journal, every trade</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-theme text-sm mb-3">
+        <div class="divide-y divide-[var(--border-color)]">
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">01</span>
+            <span>Date, session and instrument</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">02</span>
+            <span>Higher timeframe bias and the key level</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">03</span>
+            <span>Which universal model it was</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">04</span>
+            <span>SMT divergence, and between which markets</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">05</span>
+            <span>Entry, stop and target</span>
+          </div>
+        </div>
+        <div class="divide-y divide-[var(--border-color)] border-t sm:border-t-0 border-theme">
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">06</span>
+            <span>Risk in dollars and result in R</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">07</span>
+            <span>Did I follow every rule? Yes or no</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">08</span>
+            <span>Screenshot before and after</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">09</span>
+            <span>How I felt before and during the trade</span>
+          </div>
+          <div class="py-3 flex items-baseline gap-3">
+            <span class="font-mono-label text-xs text-accent-theme">10</span>
+            <span>One thing to repeat, one thing to fix</span>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-muted-theme mb-14">
+        Journaling is how I found my rules and fixed my psychology. When the mistake is written in front of you, you can't ignore it.
+      </p>
+
+      <!-- Glossary -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <p class="font-mono-label text-xs uppercase text-muted-theme mb-1">Glossary</p>
+          <p class="text-xs text-muted-theme">
+            Includes Ukrainian translations, candle markers (C1–C4), instruments, and note: what can sound like &ldquo;IRS&rdquo; in audio refers to <span class="font-medium text-secondary-theme">IRL</span> / <span class="font-medium text-secondary-theme">ERL</span>.
+          </p>
+        </div>
+        <div class="w-full sm:w-64 shrink-0">
+          <label for="glossarySearch" class="sr-only">Search glossary terms</label>
+          <input
+            id="glossarySearch"
+            type="search"
+            placeholder="Filter terms (CISD, IRL, C2, Gold...)"
+            class="input-theme w-full rounded-lg px-3 py-2 text-xs"
+          />
+        </div>
+      </div>
+
+      <div id="glossaryList" class="border-t border-theme divide-y divide-[var(--border-color)] text-sm">
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="cisd change in state of delivery зміна стану доставки ціни entry">
+          <span class="font-medium">CISD <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Change in State of Delivery</span></span>
+          <span class="text-xs font-medium text-accent-theme">Зміна стану доставки ціни</span>
+          <span class="text-secondary-theme">A series of candles against the trend; a full candle body close through it confirms reversal/entry on the aligned lower timeframe.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="irl internal range liquidity внутрішня ліквідність діапазону irs fvg">
+          <span class="font-medium">IRL <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Internal Range Liquidity</span></span>
+          <span class="text-xs font-medium text-accent-theme">Внутрішня ліквідність діапазону</span>
+          <span class="text-secondary-theme">Liquidity inside a range—most often an FVG or mid-range imbalance. (Clarification: what can sound like &ldquo;IRS&rdquo; is typically IRL or ERL.)</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="erl external range liquidity зовнішня ліквідність діапазону irs highs lows">
+          <span class="font-medium">ERL <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">External Range Liquidity</span></span>
+          <span class="text-xs font-medium text-accent-theme">Зовнішня ліквідність діапазону</span>
+          <span class="text-secondary-theme">Liquidity resting beyond an old high or low (previous range extremes). Another core point of interest and target.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="poi point of interest точка інтересу">
+          <span class="font-medium">POI <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Point of Interest</span></span>
+          <span class="text-xs font-medium text-accent-theme">Точка інтересу</span>
+          <span class="text-secondary-theme">The area on the middle timeframe where I look to engage after price expands (FVG, key swing, or SMT paired with a swing formation).</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="smt smart money technique divergence розбіжність смарт-мані">
+          <span class="font-medium">SMT <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Smart Money Technique</span></span>
+          <span class="text-xs font-medium text-accent-theme">Розбіжність за логікою смарт-мані</span>
+          <span class="text-secondary-theme">Two correlated markets disagree: one makes a new high or low, the other leaves its high or low untouched.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="psp price swing candle close сигнал закриття свічок">
+          <span class="font-medium">PSP <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Price Swing / Close Signal</span></span>
+          <span class="text-xs font-medium text-accent-theme">Сигнал закриття свічок</span>
+          <span class="text-secondary-theme">Supporting candle-close confirmation across correlated assets (for example, one market closes bullish while the correlated pair closes bearish).</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="fvg fair value gap ціновий розрив дисбаланс">
+          <span class="font-medium">FVG <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Fair Value Gap</span></span>
+          <span class="text-xs font-medium text-accent-theme">Ціновий розрив / дисбаланс</span>
+          <span class="text-secondary-theme">A gap in price left by a fast move, between the wicks of three candles. One of my points of interest.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="r risk unit multiple одиниця ризику">
+          <span class="font-medium">R <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Risk Unit / R-Multiple</span></span>
+          <span class="text-xs font-medium text-accent-theme">Одиниця ризику</span>
+          <span class="text-secondary-theme">One unit of risk. A 1:2 trade risks 1R to make 2R.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="be break even беззбиток">
+          <span class="font-medium">BE <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Break Even</span></span>
+          <span class="text-xs font-medium text-accent-theme">Беззбиток</span>
+          <span class="text-secondary-theme">Moving the stop loss to entry to protect the trade once price expands or partials are taken.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="htf mtf ltf aligned timeframe таймфрейм">
+          <span class="font-medium">HTF / MTF / LTF <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">Aligned Timeframe</span></span>
+          <span class="text-xs font-medium text-accent-theme">Старший / середній / молодший ТФ</span>
+          <span class="text-secondary-theme">Multi-timeframe hierarchy: higher timeframe bias (1D/4H), middle confirmation, and the lower aligned timeframe dropped to for entry (e.g. 1m).</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="key level ключовий рівень">
+          <span class="font-medium">Key level</span>
+          <span class="text-xs font-medium text-accent-theme">Ключовий рівень</span>
+          <span class="text-secondary-theme">A higher timeframe level where price is likely to react. Price moves from one to the next.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="universal model універсальна модель">
+          <span class="font-medium">Universal model</span>
+          <span class="text-xs font-medium text-accent-theme">Універсальна модель упередження</span>
+          <span class="text-secondary-theme">The two ways I confirm a bias: price reaches the key level, or a divergence forms at it.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="swing formation c1 c2 c3 c4 свінг формація свічки">
+          <span class="font-medium">Swing formation <span class="font-mono-label text-[11px] text-muted-theme block sm:inline">C1 / C2 / C3 / C4</span></span>
+          <span class="text-xs font-medium text-accent-theme">Свінг-формація (свічки C1–C4)</span>
+          <span class="text-secondary-theme">A 3- or 4-candle reversal pattern: <strong>C1</strong> is the reference candle, <strong>C2</strong> sweeps C1&rsquo;s high/low, <strong>C3</strong> expands away, and <strong>C4</strong> is potential continuation.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="expansion експансія імпульс">
+          <span class="font-medium">Expansion</span>
+          <span class="text-xs font-medium text-accent-theme">Експансія / імпульс</span>
+          <span class="text-secondary-theme">Price moving strongly in the direction of the bias.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="protected swing захищений свінг стоп">
+          <span class="font-medium">Protected swing</span>
+          <span class="text-xs font-medium text-accent-theme">Захищений свінг</span>
+          <span class="text-secondary-theme">The swing that should hold if the idea is right. My stop goes behind it.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="partials часткові фіксації">
+          <span class="font-medium">Partials</span>
+          <span class="text-xs font-medium text-accent-theme">Часткова фіксація</span>
+          <span class="text-secondary-theme">Closing part of the position at a level before the final target.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="nq es ym rty indices індекси nasdaq sp500 dow russell">
+          <span class="font-medium">NQ, ES, YM, RTY</span>
+          <span class="text-xs font-medium text-accent-theme">Індекси США</span>
+          <span class="text-secondary-theme">Nasdaq 100 (NQ), S&amp;P 500 (ES), Dow Jones (YM), and Russell 2000 (RTY) futures used for correlation and SMT checks.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="gold silver metals метали золото срібло">
+          <span class="font-medium">Gold, Silver</span>
+          <span class="text-xs font-medium text-accent-theme">Метали (золото, срібло)</span>
+          <span class="text-secondary-theme">Precious metals pair commonly compared for SMT divergence and macro reactions.</span>
+        </div>
+        <div class="glossary-item py-3.5 grid grid-cols-1 sm:grid-cols-[210px_185px_1fr] gap-1 sm:gap-5" data-search="cl rb ho energy нафта бензин мазут">
+          <span class="font-medium">CL, RB, HO</span>
+          <span class="text-xs font-medium text-accent-theme">Енергоносії</span>
+          <span class="text-secondary-theme">Crude Oil (CL), RBOB Gasoline (RB), and Heating Oil (HO) energy futures group.</span>
+        </div>
+      </div>
+      <p id="glossaryEmpty" class="hidden text-xs text-muted-theme py-4">No matching glossary terms found.</p>
+    </section>
+  </main>
+
+  <footer class="border-t border-theme py-8 text-center text-xs text-muted-theme">
+    <p>The Triad Model — Strategy Reference · Strategy based on Sierra Trades</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme Toggle with localStorage persistence (Light default)
+      const rootEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const moonSvg = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const sunSvg = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+      function applyTheme(theme) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        rootEl.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('triad_theme', next);
+        } catch (_) {}
+        if (themeLabel) themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+        if (themeIcon) themeIcon.innerHTML = next === 'dark' ? sunSvg : moonSvg;
+      }
+
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('triad_theme') || 'light';
+      } catch (_) {}
+      applyTheme(savedTheme);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const current = rootEl.getAttribute('data-theme');
+          applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      // Accordions (Details + / Why +)
+      document.querySelectorAll('.accordion-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          const content = document.getElementById(targetId);
+          if (!content) return;
+          const isOpen = content.classList.toggle('open');
+          const sign = btn.querySelector('.toggle-sign');
+          if (sign) sign.textContent = isOpen ? '−' : '+';
+        });
+      });
+
+      // 3-Step Checklist Counter & Reset
+      const stepChecks = Array.from(document.querySelectorAll('.step-card .step-checkbox'));
+      const checklistCount = document.getElementById('checklistCount');
+      const resetChecklist = document.getElementById('resetChecklist');
+
+      function updateStepChecklist() {
+        let confirmed = 0;
+        stepChecks.forEach((chk) => {
+          const card = chk.closest('.step-card');
+          if (chk.checked) {
+            confirmed += 1;
+            if (card) card.classList.add('checked');
+          } else if (card) {
+            card.classList.remove('checked');
+          }
+        });
+        if (checklistCount) checklistCount.textContent = `${confirmed} of 3 confirmed`;
+      }
+
+      stepChecks.forEach((chk) => chk.addEventListener('change', updateStepChecklist));
+      if (resetChecklist) {
+        resetChecklist.addEventListener('click', () => {
+          stepChecks.forEach((chk) => (chk.checked = false));
+          updateStepChecklist();
+        });
+      }
+
+      // SMT Bullish / Bearish Switcher & Hide/Show Example
+      const smtTabBullish = document.getElementById('smtTabBullish');
+      const smtTabBearish = document.getElementById('smtTabBearish');
+      const smtBullishView = document.getElementById('smtBullishView');
+      const smtBearishView = document.getElementById('smtBearishView');
+      const smtToggleExample = document.getElementById('smtToggleExample');
+      const smtExampleBody = document.getElementById('smtExampleBody');
+      const smtHiddenHint = document.getElementById('smtHiddenHint');
+
+      if (smtTabBullish && smtTabBearish) {
+        smtTabBullish.addEventListener('click', () => {
+          smtTabBullish.classList.add('active');
+          smtTabBearish.classList.remove('active');
+          smtBullishView.classList.remove('hidden');
+          smtBearishView.classList.add('hidden');
+        });
+        smtTabBearish.addEventListener('click', () => {
+          smtTabBearish.classList.add('active');
+          smtTabBullish.classList.remove('active');
+          smtBearishView.classList.remove('hidden');
+          smtBullishView.classList.add('hidden');
+        });
+      }
+
+      if (smtToggleExample && smtExampleBody && smtHiddenHint) {
+        smtToggleExample.addEventListener('click', () => {
+          const isHidden = smtExampleBody.classList.toggle('hidden');
+          smtHiddenHint.classList.toggle('hidden', !isHidden);
+          smtToggleExample.innerHTML = isHidden
+            ? 'Show example <span id="smtExampleSign">+</span>'
+            : 'Hide example <span id="smtExampleSign">−</span>';
+        });
+      }
+
+      // Strong SMT vs Weak SMT Switcher
+      const smtStrengthStrong = document.getElementById('smtStrengthStrong');
+      const smtStrengthWeak = document.getElementById('smtStrengthWeak');
+      const strongSmtView = document.getElementById('strongSmtView');
+      const weakSmtView = document.getElementById('weakSmtView');
+
+      if (smtStrengthStrong && smtStrengthWeak) {
+        smtStrengthStrong.addEventListener('click', () => {
+          smtStrengthStrong.classList.add('active');
+          smtStrengthWeak.classList.remove('active');
+          strongSmtView.classList.remove('hidden');
+          weakSmtView.classList.add('hidden');
+        });
+        smtStrengthWeak.addEventListener('click', () => {
+          smtStrengthWeak.classList.add('active');
+          smtStrengthStrong.classList.remove('active');
+          weakSmtView.classList.remove('hidden');
+          strongSmtView.classList.add('hidden');
+        });
+      }
+      // Glossary Live Search / Filter
+      const glossarySearch = document.getElementById('glossarySearch');
+      const glossaryItems = Array.from(document.querySelectorAll('.glossary-item'));
+      const glossaryEmpty = document.getElementById('glossaryEmpty');
+
+      if (glossarySearch) {
+        glossarySearch.addEventListener('input', () => {
+          const query = glossarySearch.value.trim().toLowerCase();
+          let visibleCount = 0;
+          glossaryItems.forEach((item) => {
+            const haystack = `${item.textContent} ${item.dataset.search || ''}`.toLowerCase();
+            const matches = !query || haystack.includes(query);
+            item.classList.toggle('hidden', !matches);
+            if (matches) visibleCount += 1;
+          });
+          if (glossaryEmpty) glossaryEmpty.classList.toggle('hidden', visibleCount > 0);
+        });
+      }
+
+      // Position Size Calculator
+      const calcInstrument = document.getElementById('calcInstrument');
+      const calcRisk = document.getElementById('calcRisk');
+      const calcStop = document.getElementById('calcStop');
+      const calcTargetR = document.getElementById('calcTargetR');
+      const outContracts = document.getElementById('outContracts');
+      const outActualRisk = document.getElementById('outActualRisk');
+      const outTargetDist = document.getElementById('outTargetDist');
+      const outProfit = document.getElementById('outProfit');
+      const calcHint = document.getElementById('calcHint');
+
+      function calculateSize() {
+        const pointValue = parseFloat(calcInstrument.value) || 0;
+        const risk = parseFloat(calcRisk.value) || 0;
+        const stop = parseFloat(calcStop.value) || 0;
+        const targetR = parseFloat(calcTargetR.value) || 0;
+
+        if (risk <= 0 || stop <= 0 || pointValue <= 0) {
+          outContracts.textContent = '—';
+          outActualRisk.textContent = '—';
+          outTargetDist.textContent = '—';
+          outProfit.textContent = '—';
+          calcHint.textContent = 'Enter your risk and your stop to see your size.';
+          return;
+        }
+
+        const rawContracts = risk / (stop * pointValue);
+        const contracts = Math.max(1, Math.floor(rawContracts));
+        const actualRisk = contracts * stop * pointValue;
+        const targetDist = stop * targetR;
+        const profit = actualRisk * targetR;
+
+        outContracts.textContent = rawContracts < 1 ? rawContracts.toFixed(2) : String(contracts);
+        const effectiveSize = rawContracts < 1 ? rawContracts : contracts;
+        outActualRisk.textContent = `$${(effectiveSize * stop * pointValue).toFixed(2)}`;
+        outTargetDist.textContent = `${targetDist.toFixed(2)} pts`;
+        outProfit.textContent = `$${(effectiveSize * stop * pointValue * targetR).toFixed(2)}`;
+        calcHint.textContent = rawContracts < 1
+          ? 'Risk is smaller than 1 full contract — consider a micro instrument.'
+          : `Rounded down to ${contracts} contract(s) to respect fixed risk.`;
+      }
+
+      [calcInstrument, calcRisk, calcStop, calcTargetR].forEach((el) => {
+        if (el) el.addEventListener('input', calculateSize);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triad Trade Entry — Pre-Trade Validator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Theme tokens: Light default, Dark optional */
+    :root[data-theme="light"] {
+      --bg-body: #FAF9F6;
+      --bg-nav: rgba(250, 249, 246, 0.92);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F1EC;
+      --border: #E5E3DC;
+      --border-strong: #D1CEC4;
+      --text-primary: #1A1A1A;
+      --text-secondary: #5A5852;
+      --text-muted: #7B7870;
+      --accent: #B89352;
+      --accent-hover: #9F7C3F;
+      --accent-soft: rgba(184, 147, 82, 0.12);
+      --btn-text: #FFFFFF;
+      --ok-bg: rgba(22, 163, 74, 0.12);
+      --ok-text: #15803D;
+      --warn-bg: rgba(202, 138, 4, 0.14);
+      --warn-text: #A16207;
+      --bad-bg: rgba(220, 38, 38, 0.12);
+      --bad-text: #B91C1C;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-body: #0D0D0D;
+      --bg-nav: rgba(13, 13, 13, 0.92);
+      --bg-card: #161616;
+      --bg-subtle: #1D1D1D;
+      --border: #2A2A2A;
+      --border-strong: #3E3E3E;
+      --text-primary: #E8E6E1;
+      --text-secondary: #A6A39B;
+      --text-muted: #7A7770;
+      --accent: #D4B475;
+      --accent-hover: #E3C78E;
+      --accent-soft: rgba(212, 180, 117, 0.14);
+      --btn-text: #111111;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-text: #4ADE80;
+      --warn-bg: rgba(234, 179, 8, 0.16);
+      --warn-text: #FACC15;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --bad-text: #F87171;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .border-t-theme {
+      border-color: var(--border);
+    }
+
+    .text-sec {
+      color: var(--text-secondary);
+    }
+
+    .text-mut {
+      color: var(--text-muted);
+    }
+
+    .text-acc {
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      background: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-exec {
+      background-color: var(--accent);
+      color: var(--btn-text);
+      transition: background-color 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn-exec:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-exec:active {
+      transform: scale(0.99);
+    }
+
+    .input-box {
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .chk {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.2rem;
+      height: 1.2rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 0.28rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .chk:checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk:checked::after {
+      content: "";
+      width: 0.34rem;
+      height: 0.65rem;
+      border: solid var(--btn-text);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.5px);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-t-theme" style="background-color: var(--bg-nav);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color: var(--accent);"></span>
+        <span class="font-bold text-sm sm:text-base tracking-tight truncate">Triad Trade Entry</span>
+        <span class="hidden sm:inline-block mono text-[11px] uppercase px-2 py-0.5 rounded subtle text-mut">Execution Only</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="resetAllBtn" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+          Reset
+        </button>
+        <button id="themeToggle" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center gap-1.5" aria-label="Toggle theme">
+          <span id="themeIcon">◐</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <!-- Top Controls: Market Selector + Direction Toggle -->
+    <section class="card rounded-2xl p-5 sm:p-6 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div>
+          <p class="mono text-[11px] uppercase text-acc mb-1">Pre-Trade Execution Validator</p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Validate before you execute</h1>
+          <p id="marketSubtitle" class="text-sm text-sec mt-1">
+            BTCUSDT.P / ETH · Correlations: ETH, DXY, NQ · Order flow: Velo OI, Delta &amp; Liquidations
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Market Tabs -->
+          <div class="inline-flex p-1 rounded-xl subtle" role="tablist" aria-label="Market selector">
+            <button type="button" data-market="crypto" class="market-tab btn-ghost active px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+              Crypto
+            </button>
+            <button type="button" data-market="metals" class="market-tab btn-ghost px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+              Gold &amp; Silver
+            </button>
+            <button type="button" data-market="forex" class="market-tab btn-ghost px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+              Forex
+            </button>
+          </div>
+
+          <!-- Direction Toggle -->
+          <div class="inline-flex p-1 rounded-xl subtle" role="group" aria-label="Trade direction">
+            <button type="button" data-dir="long" class="dir-tab btn-ghost active px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+              LONG
+            </button>
+            <button type="button" data-dir="short" class="dir-tab btn-ghost px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+              SHORT
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_0.85fr] gap-6 items-start">
+      <!-- Left: Checklist & Filters -->
+      <div class="space-y-5">
+        <!-- Step 1: HTF Bias & Key Level -->
+        <div class="card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="mono text-xs uppercase text-acc font-semibold">01 · Higher Timeframe Bias (1D / 4H)</span>
+            <span class="mono text-[11px] text-mut">Critical</span>
+          </div>
+          <div id="htfChecklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Step 2: MTF Confirmation & POI -->
+        <div class="card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="mono text-xs uppercase text-acc font-semibold">02 · MTF Confirmation &amp; Swing POI</span>
+            <span class="mono text-[11px] text-mut">Critical</span>
+          </div>
+          <div id="mtfChecklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Step 3: SMT & Market-Specific Context -->
+        <div class="card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="mono text-xs uppercase text-acc font-semibold">03 · Correlations, SMT &amp; Flow</span>
+            <span id="marketBadge" class="mono text-[11px] px-2 py-0.5 rounded subtle text-sec">CRYPTO</span>
+          </div>
+          <div id="smtChecklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Step 4: LTF Entry & Risk/Macro Filters -->
+        <div class="card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="mono text-xs uppercase text-acc font-semibold">04 · LTF Execution &amp; Macro Rules</span>
+            <span class="mono text-[11px] text-mut">Rulebook</span>
+          </div>
+          <div id="ltfChecklist" class="space-y-2.5 mb-4"></div>
+
+          <!-- HTF Wick / Expansion Rule Toggle -->
+          <label class="flex items-start gap-3 p-3.5 rounded-xl subtle cursor-pointer">
+            <input id="wickRuleToggle" type="checkbox" class="chk mt-0.5" />
+            <div class="text-sm">
+              <div class="font-semibold">HTF Long Wick / Low-Volatility Caution (December / Range Rule)</div>
+              <p class="text-xs text-sec mt-0.5">
+                Tick if the HTF candle printed a long opposing wick or slow holiday range: target candle <strong>open</strong> first and move stop to <strong>BE early</strong>.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Execute Action -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="executeBtn" type="button" class="btn-exec flex-1 py-3.5 px-6 rounded-xl font-semibold text-sm cursor-pointer">
+            Execute / Check Probability
+          </button>
+          <button id="copyLogBtn" type="button" class="btn-ghost py-3.5 px-5 rounded-xl font-semibold text-sm cursor-pointer">
+            Copy Trade Brief
+          </button>
+        </div>
+        <p id="copyStatus" class="mono text-xs text-acc min-h-[1rem]"></p>
+      </div>
+
+      <!-- Right: Verdict Panel + Compact Sizing Calculator -->
+      <div class="space-y-5 lg:sticky lg:top-24">
+        <!-- Verdict Card -->
+        <div class="card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="mono text-xs uppercase text-mut">Execution Verdict</span>
+            <span id="verdictBadge" class="mono text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--bad-bg); color: var(--bad-text);">
+              NO TRADE
+            </span>
+          </div>
+
+          <div class="flex items-end justify-between gap-4 mb-2">
+            <div id="probScore" class="text-4xl font-bold tracking-tight mono">0%</div>
+            <div id="checkedRatio" class="mono text-xs text-sec">0 / 0 checked</div>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full overflow-hidden subtle mb-4">
+            <div id="probBar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--accent);"></div>
+          </div>
+
+          <p id="verdictSummary" class="text-sm text-sec leading-relaxed mb-4">
+            Select what you actually see on the chart, then click <strong>Execute / Check Probability</strong>.
+          </p>
+
+          <div id="wickNotice" class="hidden p-3 rounded-xl text-xs mb-4" style="background: var(--warn-bg); color: var(--warn-text);">
+            <strong>Wick Rule Active:</strong> Cap initial target at HTF candle open/nearest liquidity and protect with early Break-Even (BE).
+          </div>
+
+          <div class="border-t border-t-theme pt-3">
+            <p class="mono text-[11px] uppercase text-mut mb-2">Missing Critical Items</p>
+            <ul id="missingList" class="text-xs text-sec space-y-1.5">
+              <li>Run execution check to inspect missing confluence.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Compact Position Size & R:R Calculator -->
+        <div class="card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="mono text-xs uppercase text-acc font-semibold">Quick Size &amp; R:R</span>
+            <span id="rrStatus" class="mono text-xs text-sec">R:R 1:3.0</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div>
+              <label for="acctSize" class="block text-xs text-sec mb-1">Account ($)</label>
+              <input id="acctSize" type="number" min="0" step="100" value="10000" class="input-box w-full rounded-lg px-3 py-2 text-sm mono" />
+            </div>
+            <div>
+              <label for="riskPct" class="block text-xs text-sec mb-1">Risk (%)</label>
+              <input id="riskPct" type="number" min="0.1" max="10" step="0.25" value="1" class="input-box w-full rounded-lg px-3 py-2 text-sm mono" />
+            </div>
+            <div>
+              <label for="entryPrice" class="block text-xs text-sec mb-1">Entry</label>
+              <input id="entryPrice" type="number" step="any" placeholder="e.g. 46500" class="input-box w-full rounded-lg px-3 py-2 text-sm mono" />
+            </div>
+            <div>
+              <label for="stopPrice" class="block text-xs text-sec mb-1">Stop (Protected)</label>
+              <input id="stopPrice" type="number" step="any" placeholder="e.g. 47200" class="input-box w-full rounded-lg px-3 py-2 text-sm mono" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label for="targetPrice" class="block text-xs text-sec mb-1">Target (ERL / FVG)</label>
+              <input id="targetPrice" type="number" step="any" placeholder="e.g. 44400" class="input-box w-full rounded-lg px-3 py-2 text-sm mono" />
+            </div>
+            <div class="subtle rounded-lg px-3 py-2 flex flex-col justify-center">
+              <span class="text-[11px] text-mut">Risk ($)</span>
+              <span id="riskDollarOut" class="mono text-sm font-semibold">$100.00</span>
+            </div>
+          </div>
+
+          <div class="border-t border-t-theme pt-3 flex items-center justify-between text-xs">
+            <span class="text-sec">Position Size (units)</span>
+            <span id="posSizeOut" class="mono font-semibold text-acc">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const PROFILES = {
+        crypto: {
+          label: 'CRYPTO',
+          subtitle: 'BTCUSDT.P / ETH · Correlations: ETH, DXY, NQ · Order flow: Velo OI, Delta & Liquidations',
+          htf: {
+            long: [
+              { id: 'htf_poi_l', text: 'Price tapped HTF discount POI (Daily/4H FVG or demand)', weight: 16, critical: true },
+              { id: 'htf_liq_l', text: 'Sell-side liquidity (SSL / EQL) swept below range', weight: 12, critical: false }
+            ],
+            short: [
+              { id: 'htf_poi_s', text: 'Price tapped HTF premium POI (Daily/4H FVG or supply)', weight: 16, critical: true },
+              { id: 'htf_liq_s', text: 'Buy-side liquidity (BSL / EQH) swept above range', weight: 12, critical: false }
+            ]
+          },
+          mtf: {
+            long: [
+              { id: 'mtf_exp_l', text: 'Expansion upward on 4H/1H leaving fresh bullish FVG', weight: 14, critical: true },
+              { id: 'mtf_sw_l', text: 'C1–C2–C3 swing formation: C2 sweeps C1 low, C3 expands up', weight: 12, critical: false }
+            ],
+            short: [
+              { id: 'mtf_exp_s', text: 'Expansion downward on 4H/1H leaving fresh bearish FVG', weight: 14, critical: true },
+              { id: 'mtf_sw_s', text: 'C1–C2–C3 swing formation: C2 sweeps C1 high, C3 expands down', weight: 12, critical: false }
+            ]
+          },
+          smt: {
+            long: [
+              { id: 'smt_eth_l', text: 'SMT vs ETH / NQ: correlated asset failed to take lower low (space present)', weight: 12, critical: false },
+              { id: 'velo_l', text: 'Velo check: OI / Delta supports absorption or short squeeze (no heavy sell-delta)', weight: 10, critical: false }
+            ],
+            short: [
+              { id: 'smt_eth_s', text: 'SMT vs ETH / NQ: correlated asset failed to take higher high (space present)', weight: 12, critical: false },
+              { id: 'velo_s', text: 'Velo check: OI diverging / delta fading on bounce (weak buyer conviction)', weight: 10, critical: false }
+            ]
+          },
+          ltf: {
+            long: [
+              { id: 'cisd_l', text: 'V-shaped bullish CISD confirmed by FULL candle body closure', weight: 14, critical: true },
+              { id: 'rr_macro_l', text: 'Clean R:R (>= 1:2 / 1:3) to next ERL & no major macro event', weight: 8, critical: false }
+            ],
+            short: [
+              { id: 'cisd_s', text: 'V-shaped bearish CISD confirmed by FULL candle body closure', weight: 14, critical: true },
+              { id: 'rr_macro_s', text: 'Clean R:R (>= 1:2 / 1:3) to next ERL & no major macro event', weight: 8, critical: false }
+            ]
+          }
+        },
+        metals: {
+          label: 'METALS',
+          subtitle: 'XAUUSD / XAGUSD · Correlations: Gold vs Silver SMT, DXY & US10Y · Macro: FOMC, CPI, NFP',
+          htf: {
+            long: [
+              { id: 'htf_poi_l', text: 'Gold/Silver tapped HTF discount POI inside valid daily narrative', weight: 16, critical: true },
+              { id: 'htf_liq_l', text: 'Session/previous low swept below protected range', weight: 12, critical: false }
+            ],
+            short: [
+              { id: 'htf_poi_s', text: 'Gold/Silver tapped HTF premium POI inside valid daily narrative', weight: 16, critical: true },
+              { id: 'htf_liq_s', text: 'Session/previous high swept above protected range', weight: 12, critical: false }
+            ]
+          },
+          mtf: {
+            long: [
+              { id: 'mtf_exp_l', text: 'Bullish expansion & POI formed on 1H/30m', weight: 14, critical: true },
+              { id: 'mtf_sw_l', text: 'C2 swept C1 low with C3 expanding away', weight: 12, critical: false }
+            ],
+            short: [
+              { id: 'mtf_exp_s', text: 'Bearish expansion & POI formed on 1H/30m', weight: 14, critical: true },
+              { id: 'mtf_sw_s', text: 'C2 swept C1 high with C3 expanding away', weight: 12, critical: false }
+            ]
+          },
+          smt: {
+            long: [
+              { id: 'smt_met_l', text: 'Strong Gold vs Silver SMT divergence with real space', weight: 12, critical: false },
+              { id: 'dxy_l', text: 'DXY / US10Y aligned (rejecting resistance / turning down)', weight: 10, critical: false }
+            ],
+            short: [
+              { id: 'smt_met_s', text: 'Strong Gold vs Silver SMT divergence with real space', weight: 12, critical: false },
+              { id: 'dxy_s', text: 'DXY / US10Y aligned (holding support / pushing up)', weight: 10, critical: false }
+            ]
+          },
+          ltf: {
+            long: [
+              { id: 'cisd_l', text: 'V-shaped bullish CISD confirmed by body close (NY/London)', weight: 14, critical: true },
+              { id: 'rr_macro_l', text: 'No red-folder CPI/FOMC/NFP within 30m & R:R >= 1:2', weight: 8, critical: false }
+            ],
+            short: [
+              { id: 'cisd_s', text: 'V-shaped bearish CISD confirmed by body close (NY/London)', weight: 14, critical: true },
+              { id: 'rr_macro_s', text: 'No red-folder CPI/FOMC/NFP within 30m & R:R >= 1:2', weight: 8, critical: false }
+            ]
+          }
+        },
+        forex: {
+          label: 'FOREX',
+          subtitle: 'EURUSD / GBPUSD · Correlations: DXY & EUR-GBP SMT · Sessions: London & New York',
+          htf: {
+            long: [
+              { id: 'htf_poi_l', text: 'Price reached Daily/4H discount POI with clear bias', weight: 16, critical: true },
+              { id: 'htf_liq_l', text: 'Asian/London low swept prior to entry window', weight: 12, critical: false }
+            ],
+            short: [
+              { id: 'htf_poi_s', text: 'Price reached Daily/4H premium POI with clear bias', weight: 16, critical: true },
+              { id: 'htf_liq_s', text: 'Asian/London high swept prior to entry window', weight: 12, critical: false }
+            ]
+          },
+          mtf: {
+            long: [
+              { id: 'mtf_exp_l', text: 'Middle TF expansion upward creating clean FVG/POI', weight: 14, critical: true },
+              { id: 'mtf_sw_l', text: 'C1–C2–C3 bullish swing formation confirmed', weight: 12, critical: false }
+            ],
+            short: [
+              { id: 'mtf_exp_s', text: 'Middle TF expansion downward creating clean FVG/POI', weight: 14, critical: true },
+              { id: 'mtf_sw_s', text: 'C1–C2–C3 bearish swing formation confirmed', weight: 12, critical: false }
+            ]
+          },
+          smt: {
+            long: [
+              { id: 'smt_fx_l', text: 'SMT between EUR/GBP or inverse DXY divergence present', weight: 12, critical: false },
+              { id: 'sess_l', text: 'Active London/NY overlap or killzone liquidity', weight: 10, critical: false }
+            ],
+            short: [
+              { id: 'smt_fx_s', text: 'SMT between EUR/GBP or inverse DXY divergence present', weight: 12, critical: false },
+              { id: 'sess_s', text: 'Active London/NY overlap or killzone liquidity', weight: 10, critical: false }
+            ]
+          },
+          ltf: {
+            long: [
+              { id: 'cisd_l', text: 'V-shaped bullish CISD closed by full candle body', weight: 14, critical: true },
+              { id: 'rr_macro_l', text: 'Clear of CB rate decisions & R:R >= 1:2', weight: 8, critical: false }
+            ],
+            short: [
+              { id: 'cisd_s', text: 'V-shaped bearish CISD closed by full candle body', weight: 14, critical: true },
+              { id: 'rr_macro_s', text: 'Clear of CB rate decisions & R:R >= 1:2', weight: 8, critical: false }
+            ]
+          }
+        }
+      };
+
+      let currentMarket = 'crypto';
+      let currentDir = 'long';
+      const checkedMap = {};
+
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function applyTheme(theme) {
+        const mode = theme === 'dark' ? 'dark' : 'light';
+        root.setAttribute('data-theme', mode);
+        try { localStorage.setItem('triad_entry_theme', mode); } catch (_) {}
+        themeLabel.textContent = mode === 'dark' ? 'Light' : 'Dark';
+        themeIcon.textContent = mode === 'dark' ? '☀' : '◐';
+      }
+
+      try { applyTheme(localStorage.getItem('triad_entry_theme') || 'light'); } catch (_) { applyTheme('light'); }
+      themeToggle.addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      function renderGroup(containerId, items) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        items.forEach((item) => {
+          const row = document.createElement('label');
+          row.className = 'flex items-start gap-3 p-3 rounded-xl subtle cursor-pointer hover:border-[var(--accent)] transition-colors';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'chk mt-0.5';
+          cb.checked = Boolean(checkedMap[item.id]);
+          cb.addEventListener('change', () => {
+            checkedMap[item.id] = cb.checked;
+          });
+          const textWrap = document.createElement('div');
+          textWrap.className = 'text-sm flex-1';
+          textWrap.innerHTML = `<span>${item.text}</span> <span class="mono text-[11px] text-mut ml-1">+${item.weight}%</span>`;
+          row.appendChild(cb);
+          row.appendChild(textWrap);
+          el.appendChild(row);
+        });
+      }
+
+      function renderProfile() {
+        const p = PROFILES[currentMarket];
+        document.getElementById('marketSubtitle').textContent = p.subtitle;
+        document.getElementById('marketBadge').textContent = p.label;
+        renderGroup('htfChecklist', p.htf[currentDir]);
+        renderGroup('mtfChecklist', p.mtf[currentDir]);
+        renderGroup('smtChecklist', p.smt[currentDir]);
+        renderGroup('ltfChecklist', p.ltf[currentDir]);
+      }
+
+      function allItems() {
+        const p = PROFILES[currentMarket];
+        return [...p.htf[currentDir], ...p.mtf[currentDir], ...p.smt[currentDir], ...p.ltf[currentDir]];
+      }
+
+      function executeCheck() {
+        const items = allItems();
+        let score = 0;
+        let maxScore = 0;
+        let checkedCount = 0;
+        const missingCritical = [];
+
+        items.forEach((it) => {
+          maxScore += it.weight;
+          if (checkedMap[it.id]) {
+            score += it.weight;
+            checkedCount += 1;
+          } else if (it.critical) {
+            missingCritical.push(it.text);
+          }
+        });
+
+        const wickActive = document.getElementById('wickRuleToggle').checked;
+        if (wickActive) score = Math.max(0, score - 8);
+
+        const pct = maxScore > 0 ? Math.min(100, Math.round((score / maxScore) * 100)) : 0;
+        const badge = document.getElementById('verdictBadge');
+        const probScore = document.getElementById('probScore');
+        const probBar = document.getElementById('probBar');
+        const checkedRatio = document.getElementById('checkedRatio');
+        const summary = document.getElementById('verdictSummary');
+        const missingList = document.getElementById('missingList');
+        const wickNotice = document.getElementById('wickNotice');
+
+        probScore.textContent = `${pct}%`;
+        probBar.style.width = `${pct}%`;
+        checkedRatio.textContent = `${checkedCount} / ${items.length} checked`;
+        wickNotice.classList.toggle('hidden', !wickActive);
+
+        if (missingCritical.length > 0 || pct < 50) {
+          badge.textContent = 'NO TRADE';
+          badge.style.background = 'var(--bad-bg)';
+          badge.style.color = 'var(--bad-text)';
+          probBar.style.backgroundColor = 'var(--bad-text)';
+          summary.textContent = 'Structure or critical confirmation is missing. Skip or wait for a clean body closure.';
+        } else if (pct < 75) {
+          badge.textContent = 'LOW–MODERATE';
+          badge.style.background = 'var(--warn-bg)';
+          badge.style.color = 'var(--warn-text)';
+          probBar.style.backgroundColor = 'var(--warn-text)';
+          summary.textContent = 'Developing setup. Only consider reduced risk (0.5R) if SMT and location are clear.';
+        } else if (pct < 90) {
+          badge.textContent = 'VALID SETUP';
+          badge.style.background = 'var(--ok-bg)';
+          badge.style.color = 'var(--ok-text)';
+          probBar.style.backgroundColor = 'var(--ok-text)';
+          summary.textContent = 'Core Triad conditions aligned. Execute with fixed risk and mechanical stop behind protected swing.';
+        } else {
+          badge.textContent = 'A+ SETUP';
+          badge.style.background = 'var(--ok-bg)';
+          badge.style.color = 'var(--ok-text)';
+          probBar.style.backgroundColor = 'var(--ok-text)';
+          summary.textContent = 'High-confluence execution window. Manage partials at key levels and protect BE on expansion.';
+        }
+
+        missingList.innerHTML = '';
+        if (missingCritical.length === 0) {
+          const li = document.createElement('li');
+          li.textContent = 'All critical HTF/MTF/LTF rules are checked.';
+          missingList.appendChild(li);
+        } else {
+          missingCritical.forEach((txt) => {
+            const li = document.createElement('li');
+            li.textContent = `• ${txt}`;
+            missingList.appendChild(li);
+          });
+        }
+      }
+
+      function updateCalc() {
+        const acct = parseFloat(document.getElementById('acctSize').value) || 0;
+        const riskPct = parseFloat(document.getElementById('riskPct').value) || 0;
+        const entry = parseFloat(document.getElementById('entryPrice').value) || 0;
+        const stop = parseFloat(document.getElementById('stopPrice').value) || 0;
+        const target = parseFloat(document.getElementById('targetPrice').value) || 0;
+
+        const riskDollars = acct * (riskPct / 100);
+        document.getElementById('riskDollarOut').textContent = `$${riskDollars.toFixed(2)}`;
+
+        const dist = Math.abs(entry - stop);
+        if (entry > 0 && stop > 0 && dist > 0) {
+          const units = riskDollars / dist;
+          document.getElementById('posSizeOut').textContent = units.toFixed(4);
+          if (target > 0) {
+            const rewardDist = Math.abs(target - entry);
+            const rr = rewardDist / dist;
+            document.getElementById('rrStatus').textContent = `R:R 1:${rr.toFixed(2)}`;
+          }
+        } else {
+          document.getElementById('posSizeOut').textContent = '—';
+          document.getElementById('rrStatus').textContent = 'R:R 1:3.0';
+        }
+      }
+
+      document.querySelectorAll('.market-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.market-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentMarket = btn.dataset.market;
+          renderProfile();
+          executeCheck();
+        });
+      });
+
+      document.querySelectorAll('.dir-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dir-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentDir = btn.dataset.dir;
+          renderProfile();
+          executeCheck();
+        });
+      });
+
+      document.getElementById('executeBtn').addEventListener('click', executeCheck);
+      document.getElementById('wickRuleToggle').addEventListener('change', executeCheck);
+
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        Object.keys(checkedMap).forEach((k) => delete checkedMap[k]);
+        document.getElementById('wickRuleToggle').checked = false;
+        renderProfile();
+        executeCheck();
+        document.getElementById('copyStatus').textContent = '';
+      });
+
+      document.getElementById('copyLogBtn').addEventListener('click', () => {
+        const prob = document.getElementById('probScore').textContent;
+        const verdict = document.getElementById('verdictBadge').textContent.trim();
+        const rr = document.getElementById('rrStatus').textContent;
+        const risk = document.getElementById('riskDollarOut').textContent;
+        const size = document.getElementById('posSizeOut').textContent;
+        const wick = document.getElementById('wickRuleToggle').checked ? 'YES (target open / early BE)' : 'NO';
+        const brief = `[Triad Entry] ${currentMarket.toUpperCase()} ${currentDir.toUpperCase()} | ${prob} (${verdict}) | ${rr} | Risk: ${risk} | Size: ${size} | Wick Rule: ${wick}`;
+
+        const ta = document.createElement('textarea');
+        ta.value = brief;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+        document.body.removeChild(ta);
+        document.getElementById('copyStatus').textContent = ok ? 'Trade brief copied.' : brief;
+      });
+
+      ['acctSize', 'riskPct', 'entryPrice', 'stopPrice', 'targetPrice'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateCalc);
+      });
+
+      renderProfile();
+      executeCheck();
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
