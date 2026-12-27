@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>table diagram writing IELTS Academic writing task 1 tables</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Video-matched color tokens and Notion-embeddable layout */
+    :root {
+      --bg-slide: #f2f3f5;
+      --bg-card: #ffffff;
+      --border-light: #cfd8dc;
+      --heading-teal: #00897b;
+      --table-blue: #005b8f;
+      --pink: #ff459e;
+      --bright-blue: #0099ff;
+      --lime-card: #c5e17d;
+      --yellow-hl: #fff176;
+      --model-bg: #e8f1fb;
+      --model-border: #1967d2;
+      --model-text: #1558b0;
+      --ok-bg: #e6f4ea;
+      --ok-border: #1e8e3e;
+      --ok-text: #137333;
+      --err-bg: #fce8e6;
+      --err-border: #c5221f;
+      --err-text: #a50e0e;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-slide);
+      color: #2c3539;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .slide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .slide-heading {
+      color: var(--heading-teal);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .video-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+    .video-table th {
+      background: var(--table-blue);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+      padding: 9px 10px;
+      border: 1px solid var(--border-light);
+    }
+    .video-table th.th-blue-hl { background: #0077c2; }
+    .video-table th.th-green-hl { background: #00a152; }
+    .video-table td {
+      text-align: center;
+      padding: 8px 10px;
+      border: 1px solid var(--border-light);
+      color: #222222;
+      font-weight: 500;
+    }
+    .video-table td.row-label {
+      font-weight: 700;
+      text-align: left;
+      color: #111827;
+    }
+    .video-table td.row-label-sub {
+      font-weight: 500;
+      text-align: left;
+      color: #374151;
+    }
+    .video-table td.cell-yellow {
+      background: var(--yellow-hl);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .cheat-card {
+      background: var(--lime-card);
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+    .cheat-card h4 {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+    }
+    .cheat-item {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111827;
+      padding: 3px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ul-pink { border-bottom: 3px solid #ff459e; display: inline-block; line-height: 1.15; }
+    .ul-green { border-bottom: 3px solid #16a34a; display: inline-block; line-height: 1.15; }
+    .ul-orange { border-bottom: 3px solid #f59e0b; display: inline-block; line-height: 1.15; }
+    .chk-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #10b981;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .badge-blue {
+      display: inline-block;
+      background: var(--bright-blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+    .badge-pink {
+      display: inline-block;
+      background: var(--pink);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 6px;
+    }
+    .hl-yellow-pink {
+      background: var(--yellow-hl);
+      color: #ff459e;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+    .hl-pastel-blue {
+      background: #d0e2ff;
+      color: #1e3a8a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .hl-pastel-green {
+      background: #c8f5c8;
+      color: #14532d;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .red-circle-word {
+      display: inline-block;
+      border: 2.5px solid #e53935;
+      border-radius: 999px;
+      padding: 0 7px;
+      margin: 0 1px;
+      font-weight: 800;
+      color: #374151;
+    }
+    .pink-term {
+      color: var(--pink);
+      font-weight: 800;
+    }
+
+    .hl-antecedent {
+      background-color: #fef3c7;
+      border-bottom: 2.5px solid #d97706;
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: #78350f;
+      font-weight: 700;
+    }
+    .hl-participle-clause {
+      background-color: #fce7f3;
+      border-bottom: 2.5px solid #db2777;
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: #831843;
+      font-weight: 600;
+    }
+
+    .model-box {
+      background: var(--model-bg);
+      border: 1.5px solid var(--model-border);
+      color: var(--model-text);
+      border-radius: 12px;
+    }
+    .fb-ok {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+    .fb-err {
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .nav-tab { transition: all 0.15s ease; }
+    .nav-tab.active {
+      background: var(--heading-teal);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 137, 123, 0.25);
+    }
+    .nav-tab:not(.active) {
+      background: #ffffff;
+      color: #374151;
+      border: 1px solid #cfd8dc;
+    }
+    .nav-tab:not(.active):hover {
+      background: #e0f2f1;
+      color: #00695c;
+    }
+
+    .prompt-orange-box {
+      background: #e2e4e8;
+      border: 2.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #111827;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .prompt-orange-inner {
+      border: 2px solid #facc15;
+      border-radius: 4px;
+      padding: 1px 4px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- Sticky Notion-friendly header and 3-tab navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+            IELTS Academic Writing Task 1
+          </span>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 mt-0.5 leading-tight">
+            table diagram writing IELTS Academic writing task 1 tables
+          </h1>
+        </div>
+        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+          Neutral Blue = Model Answer · Green/Red = Check
+        </span>
+      </div>
+
+      <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="tablist">
+        <button type="button" id="tab-btn-1" onclick="switchTab(1)" class="nav-tab active text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl cursor-pointer">
+          1. Lesson &amp; Study Card
+        </button>
+        <button type="button" id="tab-btn-2" onclick="switchTab(2)" class="nav-tab text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl cursor-pointer">
+          2. Grammar &amp; Vocabulary
+        </button>
+        <button type="button" id="tab-btn-3" onclick="switchTab(3)" class="nav-tab text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl cursor-pointer">
+          3. Writing Practice (Food)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- TAB 1: Lesson & Study Card -->
+    <section id="tab-1" class="space-y-6">
+      <article class="slide-card p-5 sm:p-7 space-y-5" style="background: #f2f3f5;">
+        <h2 class="slide-heading text-3xl sm:text-4xl text-center">Introduction</h2>
+
+        <div class="prompt-orange-box max-w-4xl mx-auto">
+          The table below gives information about the weekly consumption of ordinary milk and butter and
+          <span class="prompt-orange-inner">high and low-fat alternatives of milk and butter among different age groups in one European country.</span>
+        </div>
+
+        <p class="max-w-3xl mx-auto text-lg sm:text-[21px] font-bold text-[#5a6065] leading-relaxed">
+          The table presents a comparison of weekly milk and butter consumption across four age groups in a European country, including the proportions of high-fat and low-fat varieties consumed.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto pt-1">
+          <div class="cheat-card">
+            <h4>Graphic type</h4>
+            <div class="cheat-item"><span class="ul-pink">The table</span><span class="chk-dot">✓</span></div>
+            <div class="cheat-item">The line graph</div>
+            <div class="cheat-item">The bar graph</div>
+            <div class="cheat-item">The pie chart</div>
+            <div class="cheat-item">The process diagram</div>
+            <div class="cheat-item">The map</div>
+          </div>
+
+          <div class="cheat-card">
+            <h4>Verb</h4>
+            <div class="cheat-item">shows</div>
+            <div class="cheat-item"><span class="ul-green">presents</span><span class="chk-dot">✓</span></div>
+            <div class="cheat-item">illustrates</div>
+          </div>
+
+          <div class="cheat-card">
+            <h4>Description</h4>
+            <div class="cheat-item"><span class="ul-orange">a comparison of</span><span class="chk-dot">✓</span></div>
+            <div class="cheat-item">the differences</div>
+            <div class="cheat-item">the changes</div>
+            <div class="cheat-item">changes in the number of</div>
+            <div class="cheat-item">information/data on</div>
+            <div class="cheat-item">the proportion/ percentage of</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide-card p-5 sm:p-7 space-y-5" style="background: #f2f3f5;">
+        <h2 class="slide-heading text-3xl sm:text-4xl text-center">Overview</h2>
+
+        <div class="max-w-3xl mx-auto overflow-x-auto">
+          <table class="video-table">
+            <thead>
+              <tr><th></th><th>&lt; 25</th><th>25–44</th><th>45–64</th><th>&gt; 65</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="row-label">Milk</td><td>1200ml</td><td>1650ml</td><td>1670ml</td><td>1900ml</td></tr>
+              <tr><td class="row-label-sub">High fat</td><td>59%</td><td>20%</td><td>45%</td><td>30%</td></tr>
+              <tr><td class="row-label-sub">Low fat</td><td>41%</td><td>80%</td><td>55%</td><td>70%</td></tr>
+              <tr><td class="row-label">Butter</td><td>12g</td><td>19g</td><td>60g</td><td>30g</td></tr>
+              <tr><td class="row-label-sub">High fat</td><td>60%</td><td>38%</td><td>50%</td><td>49%</td></tr>
+              <tr><td class="row-label-sub">Low fat</td><td>40%</td><td>62%</td><td>50%</td><td>51%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="max-w-4xl mx-auto flex flex-col items-start gap-2">
+          <span class="badge-blue">Highlight the highest / lowest figures</span>
+          <span class="badge-blue">Highlight any patterns</span>
+        </div>
+
+        <p class="max-w-4xl mx-auto text-base sm:text-lg font-bold text-[#5a6065] leading-relaxed">
+          <span class="hl-yellow-pink">Overall,</span> milk consumption increases with age, while butter consumption is highest among those aged 45–64. The youngest group consumes the least of both products and is the only group in which high-fat varieties account for the majority of consumption. Low-fat milk predominates in all other age groups, whereas the proportions for butter are more evenly balanced.
+        </p>
+      </article>
+
+      <article class="slide-card p-5 sm:p-7 space-y-5" style="background: #f2f3f5;">
+        <h2 class="slide-heading text-3xl sm:text-4xl text-center">Body paragraphs</h2>
+
+        <div class="flex justify-center gap-2">
+          <button type="button" id="fc-btn-both" onclick="setFlowchartMode('both')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#0099ff] text-white cursor-pointer">
+            Both Options
+          </button>
+          <button type="button" id="fc-btn-selected" onclick="setFlowchartMode('selected')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-700 border border-slate-300 cursor-pointer">
+            Selected Plan (BP1 Milk / BP2 Butter)
+          </button>
+        </div>
+
+        <div id="fc-mode-both" class="max-w-4xl mx-auto overflow-x-auto py-2">
+          <svg viewBox="0 0 880 280" class="w-full min-w-[660px] h-auto block">
+            <line x1="255" y1="140" x2="310" y2="90" stroke="#ff459e" stroke-width="4" />
+            <line x1="255" y1="140" x2="310" y2="205" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="90" x2="570" y2="30" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="90" x2="570" y2="75" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="90" x2="570" y2="120" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="90" x2="570" y2="165" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="205" x2="570" y2="210" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="205" x2="570" y2="255" stroke="#ff459e" stroke-width="4" />
+
+            <rect x="10" y="96" width="245" height="90" rx="4" fill="#ff459e" />
+            <text x="132" y="128" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">+ What is a logical way to</text>
+            <text x="132" y="150" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">organise the body</text>
+            <text x="132" y="172" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">paragraphs?</text>
+
+            <rect x="310" y="68" width="200" height="44" rx="4" fill="#ff459e" />
+            <text x="410" y="96" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Group by age</text>
+
+            <rect x="307" y="180" width="206" height="50" rx="4" fill="#ff459e" stroke="#0099ff" stroke-width="5" />
+            <text x="410" y="211" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Group by item</text>
+
+            <rect x="570" y="10" width="295" height="38" rx="4" fill="#ff459e" /><text x="718" y="35" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">&lt; 25</text>
+            <rect x="570" y="55" width="295" height="38" rx="4" fill="#ff459e" /><text x="718" y="80" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">25–44</text>
+            <rect x="570" y="100" width="295" height="38" rx="4" fill="#ff459e" /><text x="718" y="125" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">45–64</text>
+            <rect x="570" y="145" width="295" height="38" rx="4" fill="#ff459e" /><text x="718" y="170" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">&gt; 65</text>
+            <rect x="570" y="191" width="295" height="38" rx="4" fill="#ff459e" /><text x="718" y="216" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Milk</text>
+            <rect x="570" y="236" width="295" height="38" rx="4" fill="#ff459e" /><text x="718" y="261" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Butter</text>
+          </svg>
+        </div>
+
+        <div id="fc-mode-selected" class="hidden max-w-4xl mx-auto overflow-x-auto py-2">
+          <svg viewBox="0 0 880 150" class="w-full min-w-[660px] h-auto block">
+            <line x1="255" y1="75" x2="310" y2="95" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="95" x2="570" y2="62" stroke="#ff459e" stroke-width="4" />
+            <line x1="510" y1="95" x2="570" y2="112" stroke="#ff459e" stroke-width="4" />
+
+            <rect x="10" y="30" width="245" height="90" rx="4" fill="#ff459e" />
+            <text x="132" y="62" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">+ What is a logical way to</text>
+            <text x="132" y="84" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">organise the body</text>
+            <text x="132" y="106" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">paragraphs?</text>
+
+            <rect x="310" y="73" width="200" height="44" rx="4" fill="#ff459e" stroke="#0099ff" stroke-width="4" />
+            <text x="410" y="101" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Group by item</text>
+
+            <rect x="570" y="42" width="295" height="40" rx="4" fill="#ff459e" />
+            <text x="605" y="68" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">BP1</text>
+            <text x="730" y="68" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Milk</text>
+
+            <rect x="570" y="92" width="295" height="40" rx="4" fill="#ff459e" />
+            <text x="605" y="118" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">BP2</text>
+            <text x="730" y="118" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Butter</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="slide-card p-5 sm:p-7 space-y-5 relative" style="background: #f2f3f5;">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="slide-heading text-3xl sm:text-4xl mx-auto">Body paragraphs</h2>
+          <span class="badge-pink text-base sm:absolute sm:right-6 sm:top-6">BP1 &nbsp; Milk</span>
+        </div>
+
+        <div class="max-w-3xl mx-auto overflow-x-auto">
+          <table class="video-table">
+            <thead>
+              <tr><th></th><th class="th-blue-hl">&lt; 25</th><th>25–44</th><th>45–64</th><th class="th-green-hl">&gt; 65</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="cell-yellow">Milk</td><td>1200ml</td><td>1650ml</td><td>1670ml</td><td>1900ml</td></tr>
+              <tr><td class="row-label-sub">High fat</td><td>59%</td><td>20%</td><td>45%</td><td>30%</td></tr>
+              <tr><td class="row-label-sub">Low fat</td><td>41%</td><td>80%</td><td>55%</td><td>70%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-3.5 text-base sm:text-[17px] font-bold text-[#5a6065] leading-relaxed">
+          <p>Regarding <span class="red-circle-word">milk,</span> weekly consumption is lowest among those under 25, at 1,200ml, compared with 1,650ml for 25–44-year-olds and 1,670ml for those aged 45–64.</p>
+          <p>The highest figure is recorded in the over-65 group, at 1,900ml.</p>
+          <p>High-fat milk accounts for 59% of consumption in the <span class="hl-pastel-blue">youngest group,</span> while low-fat milk makes up the remaining 41%.</p>
+          <p>By contrast, low-fat milk constitutes 80% of consumption among those aged 25–44, compared with just 20% for the high-fat variety.</p>
+          <p>Low-fat milk also accounts for larger shares in the two <span class="hl-pastel-green">oldest groups,</span> at 55% among 45–64-year-olds and 70% among those over 65, with high-fat milk representing 45% and 30%, respectively.</p>
+        </div>
+      </article>
+
+      <article class="slide-card p-5 sm:p-7 space-y-5 relative" style="background: #f2f3f5;">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="slide-heading text-3xl sm:text-4xl mx-auto">Body paragraphs</h2>
+          <span class="badge-pink text-base sm:absolute sm:right-6 sm:top-6">BP2 &nbsp; Butter</span>
+        </div>
+
+        <div class="max-w-3xl mx-auto overflow-x-auto">
+          <table class="video-table">
+            <thead>
+              <tr><th></th><th>&lt; 25</th><th>25–44</th><th>45–64</th><th>&gt; 65</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="row-label">Butter</td><td>12g</td><td>19g</td><td>60g</td><td>30g</td></tr>
+              <tr><td class="row-label-sub">High fat</td><td>60%</td><td>38%</td><td>50%</td><td>49%</td></tr>
+              <tr><td class="row-label-sub">Low fat</td><td>40%</td><td>62%</td><td>50%</td><td>51%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-3.5 text-base sm:text-[17px] font-bold text-[#5a6065] leading-relaxed">
+          <p>Turning to butter, weekly consumption is lowest among those under 25, at 12g, followed by 19g for 25–44-year-olds.</p>
+          <p>Those aged 45–64 consume the most, at 60g, which is twice the figure for the over-65 group, at 30g.</p>
+          <p>As with milk, high-fat butter accounts for the larger share of consumption among the youngest group, at 60%, compared with 40% for the low-fat alternative.</p>
+          <p>The reverse is true for those aged 25–44, whose consumption comprises 38% high-fat and 62% low-fat butter.</p>
+          <p>The two varieties account for equal proportions among 45–64-year-olds, at 50% each, while the oldest group records a slightly higher share for low-fat butter, at 51%, compared with 49% for high-fat butter.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: Grammar & Vocabulary + 6-Sentence Food Drill -->
+    <section id="tab-2" class="hidden space-y-6">
+      <article class="slide-card p-5 sm:p-7 space-y-6" style="background: #f2f3f5;">
+        <h2 class="slide-heading text-3xl sm:text-4xl text-center">Vocabulary/ Grammar</h2>
+
+        <div class="max-w-3xl mx-auto overflow-x-auto">
+          <table class="video-table">
+            <thead>
+              <tr><th></th><th>&lt; 25</th><th>25–44</th><th>45–64</th><th>&gt; 65</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="row-label">Milk</td><td>1200ml</td><td>1650ml</td><td>1670ml</td><td>1900ml</td></tr>
+              <tr><td class="row-label-sub">High fat</td><td>59%</td><td>20%</td><td>45%</td><td>30%</td></tr>
+              <tr><td class="row-label-sub">Low fat</td><td>41%</td><td>80%</td><td>55%</td><td>70%</td></tr>
+              <tr><td class="row-label">Butter</td><td>12g</td><td>19g</td><td>60g</td><td>30g</td></tr>
+              <tr><td class="row-label-sub">High fat</td><td>60%</td><td>38%</td><td>50%</td><td>49%</td></tr>
+              <tr><td class="row-label-sub">Low fat</td><td>40%</td><td>62%</td><td>50%</td><td>51%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2 text-sm">
+            <span class="badge-blue">Comparing figures</span>
+            <p><span class="pink-term">compared with</span> — 1,200 ml weekly, compared with 1,900 ml.</p>
+            <p><span class="pink-term">while / whereas</span> — Under-25s eat 12g, whereas 45–64s eat 60g.</p>
+            <p><span class="pink-term">slightly higher than</span> — 45–64 milk is slightly higher than 25–44.</p>
+            <p><span class="pink-term">twice as much ... as</span> — twice as much butter as over-65s.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2 text-sm">
+            <span class="badge-blue">Proportions</span>
+            <p><span class="pink-term">the vast majority of</span> — 80% low-fat milk in 25–44s.</p>
+            <p><span class="pink-term">just over half</span> — 55% low-fat milk in 45–64s.</p>
+            <p><span class="pink-term">roughly two-fifths</span> — 40% low-fat butter in &lt;25s.</p>
+            <p><span class="pink-term">split evenly</span> — 50% / 50% butter in 45–64s.</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <span class="badge-blue">Grammar</span>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6">
+              <span class="pink-term w-48 shrink-0">Modifier + comparative</span>
+              <span class="text-base font-bold text-slate-800">Over-65s drink <span class="pink-term">considerably more</span> milk than under-25s.</span>
+            </div>
+            <div class="p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs sm:text-sm text-slate-800">
+              <strong>How to use it:</strong> Put <em>considerably / much / far</em> (big difference) or <em>slightly / marginally</em> (small difference) right before <em>more/less … than</em>.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6">
+              <span class="pink-term w-48 shrink-0">Contrast clause</span>
+              <span class="text-base font-bold text-slate-800">Under-25s prefer high-fat milk, <span class="pink-term">whereas</span> every other group favours low-fat.</span>
+            </div>
+            <div class="p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs sm:text-sm text-slate-800">
+              <strong>How to use it:</strong> Put a comma after the first clause, then add <strong>whereas / while</strong> + the contrasting clause to compare two opposite facts.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6">
+              <span class="pink-term w-48 shrink-0">Relative clause</span>
+              <span class="text-base font-bold text-slate-800">
+                The 45–64 group eats <span class="hl-antecedent">60g of butter</span>, <span class="pink-term">which</span> is double that of the over-65s.
+              </span>
+            </div>
+            <div class="p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs sm:text-sm text-slate-800">
+              <strong>How to use it:</strong> Put <strong>, which + verb</strong> right after a <span class="hl-antecedent text-xs">noun or figure</span> (here, <em>60g of butter</em>) to add a comparison or comment (e.g., <em>…, which is twice the figure for…</em>).
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6">
+              <span class="pink-term w-48 shrink-0">Participle clause</span>
+              <span class="text-base font-bold text-slate-800">
+                Milk consumption climbs steadily,
+                <span class="hl-participle-clause"><span class="pink-term">rising</span> to 1,900 ml among those over 65</span>.
+              </span>
+            </div>
+            <div class="p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs sm:text-sm text-slate-800">
+              <strong>How to use it:</strong> Put <strong>, verb-ing + details</strong> right after the main clause (after a comma) to show the result of the action (e.g., <em>…, <strong>rising</strong> to 1,900 ml…</em>). Keep the same subject as in the main part.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="badge-blue text-xs mb-1">Practice Drill</span>
+            <h3 class="text-lg font-extrabold text-slate-900">6-Sentence Food Grammar &amp; Vocabulary Drill</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="checkDrill()" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-[#1e8e3e] hover:bg-green-800 text-white cursor-pointer">Check</button>
+            <button type="button" onclick="toggleEl('drill-models')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-[#1967d2] hover:bg-blue-800 text-white cursor-pointer">Show Model Answers</button>
+            <button type="button" onclick="resetDrill()" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">Start Again</button>
+          </div>
+        </div>
+
+        <div id="drill-list" class="space-y-3"></div>
+        <div id="drill-summary" class="hidden p-3 rounded-xl text-sm font-bold"></div>
+        <div id="drill-models" class="hidden p-4 model-box text-sm space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider">Model Answers</div>
+          <ol id="drill-model-ol" class="list-decimal pl-5 space-y-1"></ol>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: Writing Practice (Food Tables) -->
+    <section id="tab-3" class="hidden space-y-6">
+      <div class="slide-card p-4 space-y-2">
+        <h2 class="text-sm font-extrabold text-slate-900">Target Food Vocabulary</h2>
+        <div id="food-chips" class="flex flex-wrap gap-1.5">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">calorie</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">carbohydrate</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">protein</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">fat</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">vitamins</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">minerals</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">nutrients</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">balanced diet</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">vegetarian</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">canteen</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">organic</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">fast food</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">confectionery</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">snack</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">beverage</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-50 text-[#ff459e] border border-pink-200">portion</span>
+        </div>
+      </div>
+
+      <article class="slide-card p-5 sm:p-6 space-y-4">
+        <div class="border-b border-slate-200 pb-3 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="badge-blue text-xs mb-1">Task 1 · Guided</span>
+            <h3 class="text-lg font-extrabold text-slate-900">University Canteen Weekly Meal Choices (%)</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              <strong>Prompt:</strong> The table below shows the proportions of students and staff selecting five food and drink options in a university canteen.
+            </p>
+          </div>
+          <button type="button" onclick="toggleEl('ex1-hints-drawer')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 cursor-pointer">
+            Sentence Starters &amp; Hints
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="video-table">
+            <thead>
+              <tr><th>Group</th><th>Balanced diet</th><th>Vegetarian</th><th>Fast food</th><th>Confectionery</th><th>Organic beverages</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="row-label">Students</td><td>28%</td><td>21%</td><td>54%</td><td>46%</td><td>22%</td></tr>
+              <tr><td class="row-label">Staff</td><td>56%</td><td>34%</td><td>25%</td><td>19%</td><td>48%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 space-y-1">
+          <div class="font-extrabold">Guided Hints (Task 1):</div>
+          <p>
+            Start with <strong>Overall,</strong>; use <strong>whereas / while</strong>; add a <strong>modifier + comparative</strong> (<em>considerably higher</em>, <em>slightly lower</em>); include a <strong>relative clause</strong> (<em>, which is...</em>); and weave in target <strong>food words</strong> (<em>balanced diet, vegetarian, fast food, confectionery, organic beverages, portion</em>).
+          </p>
+        </div>
+
+        <div id="ex1-hints-drawer" class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-slate-800 space-y-1.5">
+          <div class="font-extrabold text-sky-950">What to Notice &amp; Compare (No Ready-Made Sentences):</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Intro focus:</strong> Identify the two groups (students vs. staff), the setting (university canteen), and the five food/drink categories without copying the prompt verbatim.</li>
+            <li><strong>Overview focus:</strong> Spot which group dominates healthier options vs. quick/sweet options, and note the biggest overall gap.</li>
+            <li><strong>Body 1 — Contrast figures to compare:</strong> Compare <em>Balanced diet</em> (56% vs. 28%), <em>Organic beverages</em> (48% vs. 22%), and <em>Vegetarian</em> (34% vs. 21%). Notice which ratio is roughly double.</li>
+            <li><strong>Body 2 — Contrast figures to compare:</strong> Contrast <em>Fast food</em> (54% vs. 25%) and <em>Confectionery</em> (46% vs. 19%), highlighting the reversal between students and staff.</li>
+            <li><strong>Grammar patterns to try:</strong> Open with <em>Overall,</em>; link opposite facts with <em>whereas / while</em>; add a <em>modifier + comparative</em> (e.g., <em>considerably higher</em>); attach <em>, which + verb</em> after a figure/noun; add a result phrase with <em>, verb-ing</em>.</li>
+            <li><strong>Vocabulary to weave in:</strong> <em>balanced diet, vegetarian, fast food, confectionery, organic beverages, portion</em>.</li>
+          </ul>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label for="ex1-ta" class="text-xs font-extrabold text-slate-800">Your answer (150+ words):</label>
+          <span id="ex1-wc" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Words: 0 / 150</span>
+        </div>
+        <textarea id="ex1-ta" rows="7" oninput="updateWC('ex1')" class="w-full rounded-xl border border-slate-300 p-3 text-sm bg-white focus:outline-none focus:border-teal-600" placeholder="The table presents a comparison of..."></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="checkEssay('ex1')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-[#1e8e3e] hover:bg-green-800 text-white cursor-pointer">Check</button>
+          <button type="button" onclick="toggleEl('ex1-model')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-[#1967d2] hover:bg-blue-800 text-white cursor-pointer">Show Model Answers</button>
+          <button type="button" onclick="resetEssay('ex1')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">Start Again</button>
+        </div>
+
+        <div id="ex1-fb" class="hidden space-y-2"></div>
+        <div id="ex1-model" class="hidden p-4 model-box text-sm leading-relaxed space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider">Model Answer (Task A — 194 words):</div>
+          <p>The table presents a comparison of weekly canteen choices between students and staff across five meal and beverage categories, expressed as percentages.</p>
+          <p>Overall, staff favour balanced diet meals and organic beverages, whereas students rely considerably more on fast food and confectionery snacks, with vegetarian choices occupying a middle position in both groups.</p>
+          <p>Regarding healthier options, 56% of staff choose balanced diet meals, which is exactly double the figure for students (28%). Organic beverages follow a comparable pattern, accounting for 48% of staff selections compared with 22% among students, representing a gap of 26 percentage points. Vegetarian options also attract higher interest from staff, at 34% versus 21% for students, reflecting a slightly more consistent commitment to a balanced diet and nutrient-dense portions.</p>
+          <p>Turning to less healthy choices, fast food accounts for 54% of student selections, more than twice the 25% recorded for staff. Confectionery shows an equally marked reversal, standing at 46% among students and falling to 19% for staff, indicating that convenience snacks and higher-calorie beverages remain far more common on the student side of the canteen.</p>
+        </div>
+      </article>
+
+      <article class="slide-card p-5 sm:p-6 space-y-4">
+        <div class="border-b border-slate-200 pb-3">
+          <span class="badge-pink text-xs mb-1">Task 2 · Independent</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Household Nutrient Intake &amp; Calorie Sources</h3>
+          <p class="text-xs sm:text-sm text-slate-700 mt-1">
+            <strong>Prompt:</strong> The table below shows average daily nutrient intake (protein, carbohydrate, fat, vitamins &amp; minerals) and weekly calorie sources across three age groups.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="video-table">
+            <thead>
+              <tr><th>Age group</th><th>Protein (g)</th><th>Carbohydrate (g)</th><th>Fat (g)</th><th>Vitamins &amp; Minerals (%)</th><th>Organic Calories (%)</th><th>Fast Food Calories (%)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="row-label">18–29</td><td>72g</td><td>305g</td><td>84g</td><td>76%</td><td>30%</td><td>70%</td></tr>
+              <tr><td class="row-label">30–59</td><td>89g</td><td>260g</td><td>66g</td><td>88%</td><td>55%</td><td>45%</td></tr>
+              <tr><td class="row-label">60+</td><td>82g</td><td>230g</td><td>54g</td><td>95%</td><td>75%</td><td>25%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label for="ex2-ta" class="text-xs font-extrabold text-slate-800">Your answer (150+ words):</label>
+          <span id="ex2-wc" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Words: 0 / 150</span>
+        </div>
+        <textarea id="ex2-ta" rows="7" oninput="updateWC('ex2')" class="w-full rounded-xl border border-slate-300 p-3 text-sm bg-white focus:outline-none focus:border-teal-600" placeholder="Write your full Task 1 essay here..."></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="checkEssay('ex2')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-[#1e8e3e] hover:bg-green-800 text-white cursor-pointer">Check</button>
+          <button type="button" onclick="toggleEl('ex2-model')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-[#1967d2] hover:bg-blue-800 text-white cursor-pointer">Show Model Answers</button>
+          <button type="button" onclick="resetEssay('ex2')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">Start Again</button>
+        </div>
+
+        <div id="ex2-fb" class="hidden space-y-2"></div>
+        <div id="ex2-model" class="hidden p-4 model-box text-sm leading-relaxed space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider">Model Answer (Task B — 197 words):</div>
+          <p>The table illustrates average daily intake of protein, carbohydrate, and fat alongside percentages for vitamins and minerals, organic calories, and fast food calories across three age groups.</p>
+          <p>Overall, older adults aged 60+ record the highest proportion of vitamins and minerals as well as organic calories, whereas younger adults aged 18–29 consume considerably more carbohydrate, fat, and fast food calories.</p>
+          <p>Regarding daily macronutrients and micronutrients, protein intake peaks among 30–59-year-olds at 89g, which is slightly higher than the 82g consumed by the 60+ cohort and noticeably above the 72g recorded for 18–29-year-olds. By contrast, carbohydrate and fat consumption declines steadily with age: carbohydrates drop from 305g in the youngest group to 260g and 230g, while fat falls from 84g to 66g and 54g. Meanwhile, vitamin and mineral coverage climbs from 76% to 88% and reaches 95% among those aged 60+.</p>
+          <p>Turning to calorie sources, 18–29-year-olds obtain 70% of their calories from fast food and only 30% from organic sources, whereas the 60+ group reverses this pattern at 75% organic and 25% fast food, leaving 30–59-year-olds fairly balanced (55% / 45%).</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const FOOD_VOCAB = [
+      "calorie", "carbohydrate", "protein", "fat", "vitamins", "minerals",
+      "nutrients", "balanced diet", "vegetarian", "canteen", "organic",
+      "fast food", "confectionery", "snack", "beverage", "portion"
+    ];
+
+    const DRILLS = [
+      { before: "Older adults consume ", after: " more protein than teenagers.", answers: ["considerably", "much", "far", "significantly"], hint: "Use a modifier before 'more' (e.g., considerably).", model: "considerably" },
+      { before: "Students prefer fast food, ", after: " staff choose a balanced diet.", answers: ["whereas", "while"], hint: "Use 'whereas' or 'while'.", model: "whereas" },
+      { before: "Staff eat 56% balanced meals, ", after: " is double the student figure.", answers: ["which"], hint: "Add 'which' after the comma.", model: "which" },
+      { before: "Vitamin intake climbs steadily, ", after: " 95% among the oldest group.", answers: ["reaching", "rising to", "hitting"], hint: "Start the participle clause with 'reaching'.", model: "reaching" },
+      { before: "Organic calories account for ", after: " of 60+ intake (75%).", answers: ["the vast majority", "a large majority"], hint: "Use 'the vast majority'.", model: "the vast majority" },
+      { before: "The 45–64 butter share is ", after: " between high- and low-fat (50%/50%).", answers: ["split evenly"], hint: "Use 'split evenly'.", model: "split evenly" }
+    ];
+
+    function switchTab(n) {
+      [1, 2, 3].forEach((i) => {
+        document.getElementById("tab-" + i).classList.toggle("hidden", i !== n);
+        document.getElementById("tab-btn-" + i).classList.toggle("active", i === n);
+      });
+    }
+
+    function setFlowchartMode(mode) {
+      const both = mode === "both";
+      document.getElementById("fc-mode-both").classList.toggle("hidden", !both);
+      document.getElementById("fc-mode-selected").classList.toggle("hidden", both);
+      document.getElementById("fc-btn-both").className = both
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#0099ff] text-white cursor-pointer"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-700 border border-slate-300 cursor-pointer";
+      document.getElementById("fc-btn-selected").className = !both
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#0099ff] text-white cursor-pointer"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-700 border border-slate-300 cursor-pointer";
+    }
+
+    function toggleEl(id) {
+      document.getElementById(id).classList.toggle("hidden");
+    }
+
+    function countWords(str) {
+      const m = str.trim().match(/[A-Za-z0-9'-]+/g);
+      return m ? m.length : 0;
+    }
+
+    function renderDrill() {
+      document.getElementById("drill-list").innerHTML = DRILLS.map((d, i) => `
+        <div id="dcard-${i}" class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+          <p class="text-sm text-slate-800">
+            <strong>${i + 1}.</strong> ${d.before}
+            <input id="din-${i}" type="text" placeholder="..." class="mx-1 px-2.5 py-1 rounded-md border border-slate-300 text-sm font-bold w-36 focus:outline-none focus:border-teal-600" />
+            ${d.after}
+          </p>
+          <p id="dfb-${i}" class="hidden text-xs font-semibold"></p>
+        </div>
+      `).join("");
+      document.getElementById("drill-model-ol").innerHTML = DRILLS.map((d) => `<li>${d.before}<strong>${d.model}</strong>${d.after}</li>`).join("");
+    }
+
+    function checkDrill() {
+      let score = 0;
+      DRILLS.forEach((d, i) => {
+        const val = document.getElementById("din-" + i).value.trim().toLowerCase().replace(/\s+/g, " ");
+        const card = document.getElementById("dcard-" + i);
+        const fb = document.getElementById("dfb-" + i);
+        fb.classList.remove("hidden");
+        if (d.answers.includes(val)) {
+          score++;
+          card.className = "p-3.5 rounded-xl fb-ok space-y-1.5";
+          fb.textContent = "Correct!";
+        } else {
+          card.className = "p-3.5 rounded-xl fb-err space-y-1.5";
+          fb.textContent = "Hint: " + d.hint;
+        }
+      });
+      const sum = document.getElementById("drill-summary");
+      sum.classList.remove("hidden");
+      sum.className = `p-3 rounded-xl text-sm font-bold ${score === DRILLS.length ? "fb-ok" : "fb-err"}`;
+      sum.textContent = `Score: ${score} / ${DRILLS.length} correct.`;
+    }
+
+    function resetDrill() {
+      DRILLS.forEach((_, i) => {
+        document.getElementById("din-" + i).value = "";
+        document.getElementById("dcard-" + i).className = "p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5";
+        const fb = document.getElementById("dfb-" + i);
+        fb.className = "hidden text-xs font-semibold";
+        fb.textContent = "";
+      });
+      document.getElementById("drill-summary").className = "hidden p-3 rounded-xl text-sm font-bold";
+      document.getElementById("drill-models").classList.add("hidden");
+    }
+
+    function updateWC(id) {
+      const w = countWords(document.getElementById(id + "-ta").value);
+      const badge = document.getElementById(id + "-wc");
+      badge.textContent = `Words: ${w} / 150`;
+      badge.className = w >= 150
+        ? "text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300"
+        : "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200";
+    }
+
+    function checkEssay(id) {
+      const txt = document.getElementById(id + "-ta").value.trim();
+      const fb = document.getElementById(id + "-fb");
+      fb.classList.remove("hidden");
+      if (!txt) {
+        fb.innerHTML = `<div class="p-3 rounded-xl fb-err text-xs font-bold">Write your response first before clicking Check.</div>`;
+        return;
+      }
+      const lower = txt.toLowerCase();
+      const wc = countWords(txt);
+      const checks = [
+        { label: "Overview marker ('Overall')", ok: /\boverall\b/.test(lower), tip: "Add 'Overall,' to open your overview." },
+        { label: "Contrast / comparison (whereas, while, compared with)", ok: /\b(whereas|while|compared with|more than|less than)\b/.test(lower), tip: "Use 'whereas' or 'compared with' to compare groups." },
+        { label: "Modifier + comparative (considerably, slightly, twice)", ok: /(considerably|significantly|slightly|marginally|twice)/.test(lower), tip: "Add a modifier like 'considerably more' or 'slightly lower'." },
+        { label: "Relative or participle clause (, which / reaching / rising)", ok: /(\bwhich\b|\breaching\b|\brising\b|\bfalling\b)/.test(lower), tip: "Add ', which is...' after a noun/figure or a participle clause." }
+      ];
+      const usedFood = FOOD_VOCAB.filter((w) => lower.includes(w));
+      const wcBanner = wc >= 150
+        ? `<div class="p-3 rounded-xl fb-ok text-xs font-bold">Words: ${wc} / 150 ✓</div>`
+        : `<div class="p-3 rounded-xl fb-err text-xs font-bold">Words: ${wc} / 150 — add ${150 - wc} more words (e.g., an extra comparison sentence in Body 1 or Body 2).</div>`;
+
+      fb.innerHTML = `
+        ${wcBanner}
+        <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1">
+          <div class="font-extrabold text-slate-900">Checklist:</div>
+          <ul class="space-y-1">${checks.map((c) => c.ok
+            ? `<li class="text-emerald-800">✓ <strong>${c.label}</strong></li>`
+            : `<li class="text-red-800">✗ <strong>${c.label}</strong> — ${c.tip}</li>`
+          ).join("")}</ul>
+          <div class="pt-1 text-slate-700"><strong>Food vocabulary detected:</strong> ${usedFood.length ? usedFood.join(", ") : "None yet — try adding protein, carbohydrate, balanced diet, or organic."}</div>
+        </div>
+      `;
+    }
+
+    function resetEssay(id) {
+      document.getElementById(id + "-ta").value = "";
+      updateWC(id);
+      document.getElementById(id + "-fb").className = "hidden space-y-2";
+      document.getElementById(id + "-fb").innerHTML = "";
+      document.getElementById(id + "-model").classList.add("hidden");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDrill();
+    });
+  </script>
+</body>
+</html>
